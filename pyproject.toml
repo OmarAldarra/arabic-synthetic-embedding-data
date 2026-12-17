@@ -7,7 +7,12 @@ name = "arsynth"
 version = "0.1.0"
 description = "Synthetic Arabic training and evaluation data for embedding models"
 requires-python = ">=3.10"
-dependencies = ["pyyaml", "python-dotenv"]
+dependencies = [
+    "pyyaml",
+    "python-dotenv",
+    "pymupdf",
+    "python-docx",
+]
 
 [project.optional-dependencies]
 dev = ["pytest"]

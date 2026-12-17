@@ -6,6 +6,10 @@ output_dir: outputs/run1
 seed: 42                     # same seed -> same split and same samples
 device: auto                 # auto | cpu | cuda | mps
 
+extraction:
+  min_chars: 50              # skip files with less text (usually scanned PDFs)
+  pdf_rtl_fix: auto          # auto | on | off: repair reversed Arabic in PDFs
+
 chunking:                    # replace with the values from Rahaf's report
   max_tokens: 350
   overlap_tokens: 50
