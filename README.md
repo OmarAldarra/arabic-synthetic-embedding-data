@@ -3,7 +3,8 @@
 A pipeline that turns any folder of Arabic documents (PDF, DOCX, TXT) into synthetic
 training and evaluation data for embedding models.
 
-> Work in progress. Built step by step; see the roadmap below.
+Steps: extract → clean → chunk → generate queries with an LLM → filter → mine hard negatives →
+split by document → export (Sentence-Transformers and BEIR / MTEB) → statistics.
 
 ## Setup (Ubuntu / WSL)
 
@@ -22,12 +23,14 @@ Put your documents (PDF, DOCX, TXT, MD) in `data/raw/`, then:
 ```bash
 arsynth run --to chunk                           # extract, clean, chunk; inspect outputs/run1/chunks.jsonl
 arsynth generate --set generation.max_chunks=5   # try the prompts on 5 chunks first
-arsynth run --from generate                      # generate for all chunks, filter, mine negatives, export
+arsynth run --from generate                      # generate for all chunks, filter, mine negatives, export, stats
 ```
 
 Each step can also run alone: `arsynth <step>` or `python -m arsynth.<step>`, with
-steps `extract`, `clean`, `chunk`, `generate`, `filter`, `negatives`, `export`.
+steps `extract`, `clean`, `chunk`, `generate`, `filter`, `negatives`, `export`, `stats`.
 Generation is resumable: rerunning it only sends the requests that are missing.
+The LLM judge (`filtering.llm_judge.enabled`) keeps its verdicts in `judge_cache.jsonl`, so a
+stopped run does not ask again.
 Delete `outputs/run1/queries_raw.jsonl` to generate again from scratch (e.g. after editing a prompt).
 
 | Step | Output in `output_dir` |
@@ -39,14 +42,19 @@ Delete `outputs/run1/queries_raw.jsonl` to generate again from scratch (e.g. aft
 | filter | `queries.jsonl`, `queries_rejected.jsonl`, `filter_stats.json`, `splits.json` |
 | negatives | `negatives.jsonl` |
 | export | `export/train/{pairs,triplets}.jsonl`, `export/{dev,test}/pairs.jsonl`, `export/beir/{corpus,queries}.jsonl`, `export/beir/qrels/{dev,test}.tsv` |
+| stats | `stats.json`, `stats.md` |
 
 Every run also saves its settings to `config_used.yaml`.
+
+**Rate limits.** Requests to the LLM are spaced to stay under `generation.requests_per_minute`
+(default 50; set it to your server's limit, or `null` for none). Requests that still fail are
+logged and left out; rerun the step to send only those.
 
 ## Sample dataset (Arabic Wikipedia)
 
 ```bash
 pip install -e ".[sample]"
-python scripts/download_wikipedia.py --n 200          # -> data/wikipedia/*.txt + SOURCES.tsv
+python scripts/download_wikipedia.py --n 240          # -> data/wikipedia/*.txt + SOURCES.tsv
 arsynth run --config configs/wikipedia.yaml --to chunk
 arsynth generate --config configs/wikipedia.yaml --set generation.max_chunks=5   # check the queries
 arsynth run --config configs/wikipedia.yaml --from generate                      # all chunks + stats
@@ -56,6 +64,18 @@ arsynth review --config configs/wikipedia.yaml        # -> outputs/wikipedia/rev
 Fill in `review_sample.csv` (1 or 0 in `answerable`, `natural`, `type_ok`), then
 `arsynth review --score outputs/wikipedia/review_sample.csv`. The published sample is in
 `sample/wikipedia_ar/` (see its README). Wikipedia text is CC BY-SA 4.0.
+
+Result of the published run (240 articles, generator and judge `qwen3.6-35b-a3b`):
+
+| | |
+|---|---|
+| documents after cleaning | 194 |
+| passages (chunks) | 691 |
+| queries generated | 2,064 |
+| query–passage pairs kept after filtering | **1,201** |
+| reviewed sample (99 queries) passing all three criteria | 84.8% (factual 97%, keyword 94%, paraphrase 64%) |
+
+Full numbers: `sample/wikipedia_ar/stats.md` and `quality.md`.
 
 ## Configuration
 
