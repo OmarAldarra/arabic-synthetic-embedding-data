@@ -29,9 +29,8 @@ Secrets (API keys) go in `.env`, never in the YAML or the code.
 4. [x] Chunking
 5. [x] Prompt files and LLM query generation
 6. [x] Filtering (language, length, overlap, dedup, round-trip)
-7. [ ] Hard negative mining
-8. [ ] Train / dev / test split by document
-9. [ ] Export (Sentence-Transformers, BEIR / MTEB)
-10. [ ] Command-line pipeline
-11. [ ] Sample dataset from Arabic Wikipedia, with statistics
-12. [ ] Report
+7. [x] Hard negative mining
+8. [ ] Export by split (Sentence-Transformers, BEIR / MTEB) with leakage check
+9. [ ] Command-line pipeline
+10. [ ] Sample dataset from Arabic Wikipedia, with statistics and review sample
+11. [ ] Report

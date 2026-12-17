@@ -75,15 +75,14 @@ filtering:
     enabled: false           # true = ask the LLM if each query is answerable (one request per query)
     prompt_file: judge.txt
 
-negatives:                   # names follow sentence-transformers mine_hard_negatives
+negatives:                   # same meaning as sentence-transformers mine_hard_negatives
   enabled: true
-  splits: [train]
+  splits: [train]            # negatives are mined only among passages of these splits
   num_negatives: 3
-  range_min: 10
-  range_max: 50
-  relative_margin: 0.05
+  range_min: 10              # skip the 10 closest passages: they may also answer the query
+  range_max: 50              # look no further than the 50 closest
+  relative_margin: 0.05      # a negative must score at least 5% below the positive
   sampling_strategy: top     # top | random
-  cross_encoder: null
 
 review:
   sample_size: 100
