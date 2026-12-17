@@ -61,4 +61,7 @@ def test_wikipedia_article_filter():
     assert not keep_article("قائمة المدن السعودية", "ن" * 2000, 1500, 8000)
     assert not keep_article("مكة (توضيح)", "ن" * 2000, 1500, 8000)
     assert not keep_article("قرية", "ن" * 300, 1500, 8000)
+    for title in ("10 مارس", "3 تشرين الأول", "1989", "500 قبل الميلاد", "عقد 1990", "القرن 19"):
+        assert not keep_article(title, "ن" * 2000, 1500, 8000), title
+    assert keep_article("مارس (كوكب)", "ن" * 2000, 1500, 8000)
     assert safe_filename("الرياض/نجد: تاريخ") == "الرياض_نجد_تاريخ"

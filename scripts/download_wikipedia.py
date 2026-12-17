@@ -12,9 +12,16 @@ import csv
 import re
 from pathlib import Path
 
-# Arabic Wikipedia has many short stubs written by bots (villages, species...) and
-# list or disambiguation pages. They make poor passages, so we skip them.
-SKIP_TITLE = re.compile(r"^(قائمة|قوائم)|توضيح")
+# Arabic Wikipedia has many short stubs written by bots (villages, species...), list and
+# disambiguation pages, and date pages ("10 مارس", "1989") that are lists of unrelated
+# events: a query about one line has many correct answers. We skip all of them.
+MONTHS = (
+    "يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|اغسطس|سبتمبر|أكتوبر|اكتوبر|نوفمبر|ديسمبر|"
+    "كانون الثاني|شباط|آذار|نيسان|أيار|حزيران|تموز|آب|أيلول|تشرين الأول|تشرين الثاني|كانون الأول"
+)
+SKIP_TITLE = re.compile(
+    rf"^(قائمة|قوائم)|توضيح|^\d{{1,2}} ({MONTHS})$|^\d{{1,4}}( قبل الميلاد| ق م)?$|^عقد \d|^القرن "
+)
 
 
 def keep_article(title: str, text: str, min_chars: int, max_chars: int) -> bool:
