@@ -69,7 +69,7 @@ def score_sheet(path: Path) -> dict:
 
 def score_markdown(result: dict) -> str:
     """The score as a short Markdown report (quality.md)."""
-    lines = ["# Human quality check", "", f"Reviewed queries: {result['reviewed']}", ""]
+    lines = ["# Quality check of a reviewed sample", "", f"Reviewed queries: {result['reviewed']}", ""]
     if not result["reviewed"]:
         return "\n".join(lines) + "No filled-in rows yet.\n"
     lines += ["| Criterion | Pass rate |", "|---|---|"]

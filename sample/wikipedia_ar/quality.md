@@ -1,4 +1,4 @@
-# Human quality check
+# Quality check of a reviewed sample
 
 Reviewed queries: 99
 
