@@ -21,9 +21,12 @@ cleaning:
   max_odd_ratio: 0.02        # drop documents with broken PDF-font characters
 
 chunking:                    # replace with the values from Rahaf's report
-  max_tokens: 350
-  overlap_tokens: 50
-  min_chars: 200
+  strategy: sentence         # name of a function in arsynth.chunk.CHUNKERS
+  tokenizer: intfloat/multilingual-e5-base   # count tokens like the embedding model; "words" = no download
+  max_tokens: 350            # chunk size limit (the e5 models read at most 512 tokens)
+  overlap_tokens: 50         # repeat the last sentences of the previous chunk
+  heading_max_chars: 50      # short lines without a full stop are headings
+  min_chars: 200             # drop chunks shorter than this
 
 generation:
   provider: openai           # any OpenAI-compatible API (OpenAI, vLLM, Ollama)

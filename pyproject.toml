@@ -12,6 +12,7 @@ dependencies = [
     "python-dotenv",
     "pymupdf",
     "python-docx",
+    "transformers",
 ]
 
 [project.optional-dependencies]
