@@ -130,7 +130,19 @@ def main() -> None:
     if gen.get("max_chunks"):
         chunks = chunks[: gen["max_chunks"]]  # try a few chunks before paying for all
     prompts = load_prompts(gen["prompts_dir"], [t for t, n in gen["queries_per_chunk"].items() if n > 0])
-    stats = asyncio.run(generate(chunks, gen, prompts, make_client(gen), out_dir / "queries_raw.jsonl"))
+    client = make_client(gen)
+    log.info("Model %s at %s", gen["model"], client.base_url)
+    try:
+        stats = asyncio.run(generate(chunks, gen, prompts, client, out_dir / "queries_raw.jsonl"))
+    except Exception as error:
+        if getattr(error, "status_code", None) not in FATAL_STATUS:
+            raise
+        hints = {
+            401: "the API key was refused: check OPENAI_API_KEY, and OPENAI_BASE_URL for a non-OpenAI server",
+            403: "this key has no access to the model or server",
+            404: "unknown model or wrong server address: check generation.model and OPENAI_BASE_URL",
+        }
+        raise SystemExit(f"Stopped: {hints[error.status_code]}.\nServer said: {error}") from None
     log.info("Done: %s", stats)
 
 
