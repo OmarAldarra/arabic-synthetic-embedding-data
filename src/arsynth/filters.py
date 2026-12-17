@@ -149,8 +149,13 @@ def filter_queries(queries, chunks, splits, cfg, encoder=None, judge_fn=None):
     # 3. Optional LLM judge, last because it is the most expensive check.
     if judge_fn is not None and kept:
         verdicts = judge_fn(kept, [chunks[chunk_index[q["chunk_id"]]]["text"] for q in kept])
+        log.info(
+            "LLM judge: %d answerable, %d not answerable, %d no verdict",
+            verdicts.count(True), verdicts.count(False), verdicts.count(None),
+        )
         survivors = []
         for q, verdict in zip(kept, verdicts, strict=True):
+            q["judge_answerable"] = verdict
             if verdict is False:
                 reject(q, "judge_not_answerable")
             else:

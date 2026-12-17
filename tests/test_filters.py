@@ -123,4 +123,5 @@ def test_judge_rejects_unanswerable():
     kept, rejected = filter_queries(queries, CHUNKS, SPLITS, {**CFG, "roundtrip": {"enabled": False}},
                                     encoder=None, judge_fn=judge_fn)
     assert [q["query_id"] for q in kept] == ["a-0-f-0"]
+    assert kept[0]["judge_answerable"] is True
     assert rejected[0]["reason"] == "judge_not_answerable"
