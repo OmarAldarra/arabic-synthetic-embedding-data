@@ -49,7 +49,11 @@ def main() -> None:
         seen += 1
         if not keep_article(article["title"], article["text"], args.min_chars, args.max_chars):
             continue
-        name = f"{article['id']}_{safe_filename(article['title'])}.txt"
+        # The file name becomes the document title, so use the article title alone
+        # (add the page id only if two articles share a name).
+        name = f"{safe_filename(article['title'])}.txt"
+        if (out / name).exists():
+            name = f"{safe_filename(article['title'])}_{article['id']}.txt"
         (out / name).write_text(article["text"], encoding="utf-8")
         saved.append((name, article["id"], article["title"], article["url"]))
         if len(saved) % 50 == 0:

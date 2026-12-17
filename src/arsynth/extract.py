@@ -143,7 +143,7 @@ def iter_documents(
         yield {
             "doc_id": make_doc_id(relative),
             "source": relative,
-            "title": path.stem,
+            "title": path.stem.replace("_", " "),  # file names often use _ for spaces
             "text": text,
         }
 

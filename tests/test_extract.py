@@ -64,6 +64,11 @@ def test_iter_documents_skips_bad_and_short_files(tmp_path):
     assert docs[0]["doc_id"] == make_doc_id("sub/good.txt")
 
 
+def test_title_from_file_name(tmp_path):
+    (tmp_path / "مخطط_صندوق_(إحصاء_وصفي).txt").write_text(ARABIC, encoding="utf-8")
+    assert next(iter_documents(tmp_path))["title"] == "مخطط صندوق (إحصاء وصفي)"
+
+
 def test_jsonl_round_trip_keeps_arabic(tmp_path):
     path = tmp_path / "out" / "docs.jsonl"
     records = [{"doc_id": "d1", "text": ARABIC}]
