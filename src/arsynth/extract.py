@@ -38,48 +38,62 @@ def read_docx(path: Path) -> str:
 
 
 # Arabic "presentation forms": one code point per letter *shape* (start, middle, end).
-# Normal Arabic text never uses them; PDFs often do, together with reversed word order.
+# Normal Arabic text never uses them. PDFs made this way usually store each line in
+# *visual* order: the order the glyphs are drawn on the page, left to right.
 PRESENTATION_FORMS = re.compile("[\uFB50-\uFDFF\uFE70-\uFEFF]")
 
-# In visual order, brackets are stored mirrored: "(" appears as ")".
+# Reversing a visual line mirrors brackets: "(" must become ")" again.
 MIRROR_BRACKETS = str.maketrans("()[]{}«»", ")(][}{»«")
 
-# In visual order, punctuation that ends a word is stored before it: "،الشرق".
-LEADING_PUNCT = re.compile(r"^([،؛؟.:!,;?]+)(.+)$")
+# Numbers and Latin words are written left to right even inside an Arabic line.
+LTR_RUN = re.compile(r"[0-9A-Za-z]+(?:[.,:/\-][0-9A-Za-z]+)*")
 
 
-def _fix_visual_token(token: str) -> str:
-    token = token.translate(MIRROR_BRACKETS)
-    match = LEADING_PUNCT.match(token)
-    if match:
-        token = match.group(2) + match.group(1)
-    return token
+def visual_to_logical(visual: str) -> str:
+    """Turn a right-to-left line from visual (left-to-right drawn) order into reading order."""
+    # Reverse first, then NFKC: a lam-alef ligature (one glyph) must be expanded to
+    # "لا" only after reversing, or it would come out as "ال".
+    text = unicodedata.normalize("NFKC", visual[::-1])
+    # Numbers were reversed with everything else: "0002" -> "2000".
+    text = LTR_RUN.sub(lambda m: m.group(0)[::-1], text)
+    return text.translate(MIRROR_BRACKETS)
 
 
-def fix_visual_arabic_line(line: str, mode: str = "auto") -> str:
-    """Repair one PDF line stored in visual (right-to-left drawn) order.
+def line_from_chars(chars: list[dict]) -> str:
+    """Rebuild one line from its glyphs, ordered by their position on the page.
 
-    mode "auto": fix only lines that contain presentation forms, the usual sign
-    of visual order. "on": fix every line. "off": leave the line as it is.
+    Some PDFs store glyphs in a different order than they are drawn, and use gaps
+    instead of space characters. So we sort by x and add a space at every visible gap.
     """
-    if mode == "off" or (mode == "auto" and not PRESENTATION_FORMS.search(line)):
-        return line
-    # NFKC maps each letter shape back to the normal letter (e.g. U+FEE3 -> U+0645).
-    line = unicodedata.normalize("NFKC", line)
-    # Letters inside each word are already in order; only the word order is reversed.
-    # Then each word gets its brackets un-mirrored and its punctuation moved back to the end.
-    return " ".join(_fix_visual_token(token) for token in reversed(line.split()))
+    chars = sorted(chars, key=lambda c: c["bbox"][0])
+    out, previous = "", None
+    for char in chars:
+        if previous is not None and char["c"] != " " and not out.endswith(" "):
+            height = char["bbox"][3] - char["bbox"][1]
+            if char["bbox"][0] - previous["bbox"][2] > 0.15 * height:
+                out += " "
+        out += char["c"]
+        previous = char
+    return re.sub(" +", " ", out).strip()
 
 
 def read_pdf(path: Path, rtl_fix: str = "auto") -> str:
+    """rtl_fix: "auto" repairs lines with presentation forms, "on" every line, "off" none."""
     import pymupdf
 
     pages = []
     with pymupdf.open(str(path)) as pdf:
         for page in pdf:
-            # sort=True reads blocks top-to-bottom, which helps multi-column layouts.
-            text = page.get_text("text", sort=True)
-            lines = [fix_visual_arabic_line(line, rtl_fix) for line in text.splitlines()]
+            lines = []
+            # "rawdict" gives every glyph with its position; sort=True orders blocks top to bottom.
+            for block in page.get_text("rawdict", sort=True)["blocks"]:
+                for line in block.get("lines", []):
+                    chars = [c for span in line["spans"] for c in span["chars"]]
+                    stored = "".join(c["c"] for c in chars)
+                    visual = rtl_fix == "on" or (
+                        rtl_fix == "auto" and PRESENTATION_FORMS.search(stored)
+                    )
+                    lines.append(visual_to_logical(line_from_chars(chars)) if visual else stored)
             pages.append("\n".join(lines))
     # A form feed marks page breaks, so later steps can still see them.
     return "\f".join(pages)

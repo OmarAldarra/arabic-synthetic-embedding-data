@@ -2,9 +2,10 @@ import pytest
 
 from arsynth.extract import (
     extract_file,
-    fix_visual_arabic_line,
     iter_documents,
+    line_from_chars,
     make_doc_id,
+    visual_to_logical,
 )
 from arsynth.jsonl import read_jsonl, write_jsonl
 
@@ -71,21 +72,23 @@ def test_jsonl_round_trip_keeps_arabic(tmp_path):
     assert list(read_jsonl(path)) == records
 
 
-# A real line from a PDF: presentation forms and reversed word order.
-VISUAL_LINE = "ﻣﺪﻧﻬﺎ. ﻭﺃﻛﺒﺮ ﻋﺎﺻﻤﺔ ﻫﻲ ﺍﻟﺮﻳﺎﺽ"
+# Lines as stored by a real Arabic PDF (visual order: drawn left to right).
 
 
-def test_fix_visual_arabic_line():
-    assert fix_visual_arabic_line(VISUAL_LINE) == "الرياض هي عاصمة وأكبر مدنها."
+def test_visual_to_logical_numbers_and_brackets():
+    visual = "نم %90) طسولا يف ةيرخص"
+    assert visual_to_logical(visual) == "صخرية في الوسط (90% من"
 
 
-def test_fix_visual_leaves_normal_text_alone():
-    assert fix_visual_arabic_line(ARABIC) == ARABIC  # auto: no presentation forms
-    assert fix_visual_arabic_line(VISUAL_LINE, mode="off") == VISUAL_LINE
+def test_visual_to_logical_lam_alef_ligature():
+    visual = "ﺮﺒﻛﻷﺍ ﻢﺴﻘﻟﺍ"  # presentation forms, ﻷ is one glyph
+    assert visual_to_logical(visual) == "القسم الأكبر"
 
 
-def test_fix_visual_brackets_and_punctuation():
-    # Visual order as stored in a real PDF: brackets mirrored, commas before words.
-    visual = "سلاسل ،الشرق نحو ، تليها ،تهامة( )سهول"
-    expected = "(سهول تهامة)، تليها ، نحو الشرق، سلاسل"
-    assert fix_visual_arabic_line(visual, mode="on") == expected
+def test_line_from_chars_orders_by_position_and_adds_gap_spaces():
+    def char(c, x0):
+        return {"c": c, "bbox": (x0, 0, x0 + 5, 10)}
+
+    # Stored out of order, with a gap (no space glyph) between x=10 and x=30.
+    chars = [char("c", 30), char("a", 0), char("d", 35), char("b", 5)]
+    assert line_from_chars(chars) == "ab cd"
