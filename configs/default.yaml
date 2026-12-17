@@ -51,25 +51,33 @@ split:                       # decided per document, right after chunking
   dev: 0.1
   test: 0.1
 
+embedding:                   # used by the round-trip filter, dedup and negative mining
+  model: intfloat/multilingual-e5-base
+  query_prefix: "query: "    # e5 models expect these prefixes
+  passage_prefix: "passage: "
+  batch_size: 32
+
 filtering:
   min_query_chars: 10
   max_query_chars: 300
   min_arabic_ratio: 0.7      # share of Arabic letters among all letters
-  max_lexical_overlap: 0.6   # share of query words copied from the passage
+  max_lexical_overlap:       # share of query content words found in the passage
+    factual_question: 0.9
+    keyword_query: 1.0       # keywords come from the passage by design: no limit
+    paraphrase: 0.6          # a paraphrase must use other words
+    dialect_question: 0.9
   dialect_flag: true         # flag dialect markers, do not drop
-  dedup_threshold: 0.95      # cosine above this = near-duplicate query
+  dedup_threshold: 0.95      # cosine above this = near-duplicate query; null = off
   roundtrip:
     enabled: true
-    model: intfloat/multilingual-e5-base
     top_k: {train: 3, dev: 20, test: 20}   # stricter on train, lenient on eval
   llm_judge:
-    enabled: false
+    enabled: false           # true = ask the LLM if each query is answerable (one request per query)
     prompt_file: judge.txt
 
 negatives:                   # names follow sentence-transformers mine_hard_negatives
   enabled: true
   splits: [train]
-  model: intfloat/multilingual-e5-base
   num_negatives: 3
   range_min: 10
   range_max: 50
