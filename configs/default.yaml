@@ -84,6 +84,9 @@ negatives:                   # same meaning as sentence-transformers mine_hard_n
   relative_margin: 0.05      # a negative must score at least 5% below the positive
   sampling_strategy: top     # top | random
 
+export:
+  eval_corpus: all           # all = every passage (BEIR style, harder) | eval = dev/test passages only
+
 review:
   sample_size: 100
   stratify_by: query_type

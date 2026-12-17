@@ -30,7 +30,7 @@ Secrets (API keys) go in `.env`, never in the YAML or the code.
 5. [x] Prompt files and LLM query generation
 6. [x] Filtering (language, length, overlap, dedup, round-trip)
 7. [x] Hard negative mining
-8. [ ] Export by split (Sentence-Transformers, BEIR / MTEB) with leakage check
+8. [x] Export by split (Sentence-Transformers, BEIR / MTEB) with leakage check
 9. [ ] Command-line pipeline
 10. [ ] Sample dataset from Arabic Wikipedia, with statistics and review sample
 11. [ ] Report
