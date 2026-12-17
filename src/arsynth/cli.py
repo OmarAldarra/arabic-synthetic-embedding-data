@@ -5,7 +5,7 @@
     arsynth run --to chunk               # stop after a step (e.g. to inspect chunks first)
     arsynth generate --set generation.max_chunks=5
     arsynth review                       # sample for human review -> review_sample.csv
-    arsynth review --score FILE.csv      # pass rates of the filled-in sample
+    arsynth review --score FILE.csv      # pass rates of the filled-in sample (+ quality.md)
     python -m arsynth.<step>             # same as "arsynth <step>"
 """
 import argparse
@@ -93,9 +93,13 @@ def main(argv: list[str] | None = None) -> None:
     args = parser.parse_args(argv)
     setup_logging()
     if args.command == "review" and args.score:
-        from arsynth.review import score_sheet
+        from arsynth.review import score_markdown, score_sheet
 
-        print(json.dumps(score_sheet(Path(args.score)), indent=2))
+        result = score_sheet(Path(args.score))
+        print(json.dumps(result, indent=2))
+        report = Path(args.score).with_name("quality.md")
+        report.write_text(score_markdown(result), encoding="utf-8")
+        print(f"Wrote {report}")
         return
     cfg = load_config(args.config, args.set)
     if args.command == "review":

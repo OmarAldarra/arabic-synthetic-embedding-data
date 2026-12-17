@@ -67,6 +67,18 @@ def score_sheet(path: Path) -> dict:
     return result
 
 
+def score_markdown(result: dict) -> str:
+    """The score as a short Markdown report (quality.md)."""
+    lines = ["# Human quality check", "", f"Reviewed queries: {result['reviewed']}", ""]
+    if not result["reviewed"]:
+        return "\n".join(lines) + "No filled-in rows yet.\n"
+    lines += ["| Criterion | Pass rate |", "|---|---|"]
+    lines += [f"| {c} | {result[c]:.1%} |" for c in CRITERIA]
+    lines += [f"| all three | {result['pass_rate']:.1%} |", "", "| Query type | Pass rate (all three) |", "|---|---|"]
+    lines += [f"| {t} | {r:.1%} |" for t, r in result["pass_rate_by_type"].items()]
+    return "\n".join(lines) + "\n"
+
+
 def run(cfg: dict) -> None:
     """Write review_sample.csv with a stratified sample of kept queries and their passages."""
     out_dir = Path(cfg["output_dir"])

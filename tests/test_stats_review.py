@@ -1,7 +1,7 @@
 import csv
 import json
 
-from arsynth.review import COLUMNS, score_sheet, stratified_sample, write_sheet
+from arsynth.review import COLUMNS, score_markdown, score_sheet, stratified_sample, write_sheet
 from arsynth.stats import compute, describe, histogram, to_markdown
 from scripts.download_wikipedia import keep_article, safe_filename
 
@@ -54,6 +54,8 @@ def test_review_sample_and_score(tmp_path):
         writer.writerows(rows)
     result = score_sheet(path)
     assert result["reviewed"] == 2 and result["pass_rate"] == 0.5 and result["answerable"] == 0.5
+    report = score_markdown(result)
+    assert "| answerable | 50.0% |" in report and "| factual_question |" in report
 
 
 def test_wikipedia_article_filter():
