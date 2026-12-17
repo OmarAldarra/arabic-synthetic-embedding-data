@@ -30,12 +30,16 @@ chunking:                    # replace with the values from Rahaf's report
 
 generation:
   provider: openai           # any OpenAI-compatible API (OpenAI, vLLM, Ollama)
-  model: gpt-4o-mini
+  model: gpt-4o-mini         # check the models your account offers
   base_url: null             # e.g. http://localhost:8000/v1 for a local model
-  temperature: 0.7
+  temperature: 0.7           # null for models that do not accept it
+  json_mode: true            # ask the API for a JSON object
   max_concurrency: 8         # parallel requests to the API
+  max_retries: 5             # on rate limits and server errors
+  timeout: 60                # seconds per request
+  max_chunks: null           # e.g. 5 to try the prompts on a few chunks first
   prompts_dir: prompts
-  queries_per_chunk:         # how many queries of each type per chunk
+  queries_per_chunk:         # how many queries of each type per chunk (prompt file = name.txt)
     factual_question: 1
     keyword_query: 1
     paraphrase: 1

@@ -13,6 +13,7 @@ dependencies = [
     "pymupdf",
     "python-docx",
     "transformers",
+    "openai",
 ]
 
 [project.optional-dependencies]

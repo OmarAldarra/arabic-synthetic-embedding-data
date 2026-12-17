@@ -27,7 +27,7 @@ Secrets (API keys) go in `.env`, never in the YAML or the code.
 2. [x] Text extraction (PDF, DOCX, TXT)
 3. [x] Arabic text cleaning
 4. [x] Chunking
-5. [ ] Prompt files and LLM query generation
+5. [x] Prompt files and LLM query generation
 6. [ ] Filtering (language, length, overlap, dedup, round-trip)
 7. [ ] Hard negative mining
 8. [ ] Train / dev / test split by document
