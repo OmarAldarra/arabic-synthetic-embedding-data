@@ -101,3 +101,17 @@ def test_generate_stops_on_wrong_api_key(tmp_path):
     prompts = load_prompts(PROMPTS_DIR, CFG["queries_per_chunk"])
     with pytest.raises(AuthError):
         asyncio.run(generate(CHUNKS, CFG, prompts, FakeClient(refuse), tmp_path / "q.jsonl"))
+
+
+def test_rate_limiter_spaces_requests():
+    from arsynth.llm import RateLimiter
+
+    async def three_requests():
+        limiter = RateLimiter(per_minute=600)  # one request every 0.1 s
+        loop = asyncio.get_running_loop()
+        start = loop.time()
+        await asyncio.gather(*(limiter.wait() for _ in range(3)))
+        return loop.time() - start
+
+    assert asyncio.run(three_requests()) >= 0.19
+    asyncio.run(RateLimiter(None).wait())  # no limit: returns at once

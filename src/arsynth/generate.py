@@ -11,7 +11,7 @@ from collections.abc import Iterable
 from pathlib import Path
 
 from arsynth.jsonl import read_jsonl
-from arsynth.llm import chat_json
+from arsynth.llm import RateLimiter, chat_json
 
 log = logging.getLogger(__name__)
 
@@ -58,6 +58,7 @@ async def generate(chunks: list[dict], cfg: dict, prompts: dict, client, out_pat
     log.info("%d requests to send (%d already done)", len(tasks), len(done))
 
     semaphore = asyncio.Semaphore(cfg.get("max_concurrency", 8))
+    limiter = RateLimiter(cfg.get("requests_per_minute"))
     stats = {"requests": 0, "queries": 0, "empty": 0, "failed": 0, "tokens": 0}
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -69,7 +70,7 @@ async def generate(chunks: list[dict], cfg: dict, prompts: dict, client, out_pat
             user = render(prompts[query_type], n=n, title=chunk.get("title", ""), passage=chunk["text"])
             async with semaphore:  # at most max_concurrency requests at the same time
                 try:
-                    answer, tokens = await chat_json(client, cfg, prompts["system"], user)
+                    answer, tokens = await chat_json(client, cfg, prompts["system"], user, limiter)
                 except Exception as error:
                     # Wrong key (401), no access (403) or unknown model (404): every other
                     # request will fail the same way, so stop now instead of trying them all.
@@ -133,6 +134,8 @@ def run(cfg: dict) -> None:
         }
         raise SystemExit(f"Stopped: {hints[error.status_code]}.\nServer said: {error}") from None
     log.info("Done: %s", stats)
+    if stats["failed"]:
+        log.warning("%d requests failed: run the generate step again to retry only those", stats["failed"])
 
 
 if __name__ == "__main__":

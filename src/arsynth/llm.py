@@ -1,10 +1,34 @@
 """A thin wrapper around any OpenAI-compatible chat API (OpenAI, vLLM, Ollama...)."""
+import asyncio
 import json
 import re
 
 JSON_OBJECT = re.compile(r"\{.*\}", re.DOTALL)
 # Reasoning models (Qwen3, DeepSeek-R1...) may write their thinking before the answer.
 THINKING = re.compile(r"<think>.*?</think>", re.DOTALL)
+
+
+class RateLimiter:
+    """Space request starts evenly so we stay under a server's requests-per-minute limit.
+
+    Retrying after a 429 is not enough when the limit resets every minute: the client
+    gives up after a few seconds of retries. Waiting before sending avoids the 429.
+    """
+
+    def __init__(self, per_minute: float | None):
+        self.interval = 60 / per_minute if per_minute else 0.0
+        self.next_start = 0.0
+
+    async def wait(self) -> None:
+        if not self.interval:
+            return
+        now = asyncio.get_running_loop().time()
+        # No await between reading and updating next_start, so concurrent tasks
+        # each get their own slot.
+        start = max(now, self.next_start)
+        self.next_start = start + self.interval
+        if start > now:
+            await asyncio.sleep(start - now)
 
 
 def make_client(cfg: dict):
@@ -34,8 +58,10 @@ def parse_json(text: str) -> dict:
         raise
 
 
-async def chat_json(client, cfg: dict, system: str, user: str) -> tuple[dict, int]:
+async def chat_json(client, cfg: dict, system: str, user: str, limiter=None) -> tuple[dict, int]:
     """Send one request and return (parsed JSON, total tokens used)."""
+    if limiter is not None:
+        await limiter.wait()
     kwargs = {
         "model": cfg["model"],
         "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],

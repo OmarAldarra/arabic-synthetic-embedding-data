@@ -125,3 +125,36 @@ def test_judge_rejects_unanswerable():
     assert [q["query_id"] for q in kept] == ["a-0-f-0"]
     assert kept[0]["judge_answerable"] is True
     assert rejected[0]["reason"] == "judge_not_answerable"
+
+
+def test_llm_judge_caches_verdicts(tmp_path):
+    import asyncio
+    import json
+    from types import SimpleNamespace
+
+    from arsynth.filters import judge
+
+    calls = []
+
+    async def create(**kwargs):
+        calls.append(kwargs)
+        answerable = "سكان" not in kwargs["messages"][1]["content"]
+        content = json.dumps({"answerable": answerable})
+        return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=content))], usage=None)
+
+    client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
+    records = [query("a-0-f-0", "a-0", "متى تأسست جامعة الملك سعود؟"),
+               query("b-0-f-0", "b-0", "ما عدد سكان سهل تهامة؟")]
+    passages = [c["text"] for c in CHUNKS[:2]]
+    cache = tmp_path / "judge_cache.jsonl"
+
+    def run_judge():
+        return asyncio.run(judge(records, passages, "{query} | {passage}", "sys", {"model": "fake"}, client, cache))
+
+    assert run_judge() == [True, False]
+    assert run_judge() == [True, False]
+    assert len(calls) == 2  # the second run read the cache
+
+    records[1]["text"] = "ما طول سهل تهامة؟"  # changed query: asked again
+    assert run_judge() == [True, True]
+    assert len(calls) == 3

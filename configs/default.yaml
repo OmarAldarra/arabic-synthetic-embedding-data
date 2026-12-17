@@ -36,6 +36,7 @@ generation:
   json_mode: true            # ask the API for a JSON object; false if the server refuses it
   extra_body: null           # server-specific options, e.g. {chat_template_kwargs: {enable_thinking: false}}
   max_concurrency: 8         # parallel requests to the API
+  requests_per_minute: 50    # stay under the server's rate limit (the gateway allows 60); null = no limit
   max_retries: 5             # on rate limits and server errors
   timeout: 60                # seconds per request
   max_chunks: null           # e.g. 5 to try the prompts on a few chunks first
