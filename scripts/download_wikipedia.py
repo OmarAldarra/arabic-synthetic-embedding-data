@@ -51,16 +51,18 @@ def main() -> None:
 
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    saved, seen = [], 0
+    saved, seen, names = [], 0, set()
     for article in stream:
         seen += 1
         if not keep_article(article["title"], article["text"], args.min_chars, args.max_chars):
             continue
         # The file name becomes the document title, so use the article title alone
-        # (add the page id only if two articles share a name).
+        # (add the page id only if two articles share a name). Only names from this run
+        # count, so running again with a larger --n rewrites the same files and adds new ones.
         name = f"{safe_filename(article['title'])}.txt"
-        if (out / name).exists():
+        if name in names:
             name = f"{safe_filename(article['title'])}_{article['id']}.txt"
+        names.add(name)
         (out / name).write_text(article["text"], encoding="utf-8")
         saved.append((name, article["id"], article["title"], article["url"]))
         if len(saved) % 50 == 0:
