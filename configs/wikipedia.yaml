@@ -5,3 +5,7 @@ extends: default.yaml
 
 input_dir: data/wikipedia
 output_dir: outputs/wikipedia
+
+filtering:
+  llm_judge:
+    enabled: true            # the sample is small, so every query is checked by the LLM
