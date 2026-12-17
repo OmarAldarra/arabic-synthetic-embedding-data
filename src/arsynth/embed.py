@@ -1,6 +1,16 @@
 """Embedding model used by the round-trip filter, dedup and hard negative mining."""
 import numpy as np
 
+_LOADED: dict[tuple, "Encoder"] = {}
+
+
+def load_encoder(cfg: dict, device: str = "cpu") -> "Encoder":
+    """Load the model once per run: the filter and negatives steps share it."""
+    key = (cfg["model"], cfg.get("query_prefix", ""), cfg.get("passage_prefix", ""), device)
+    if key not in _LOADED:
+        _LOADED[key] = Encoder(cfg, device)
+    return _LOADED[key]
+
 
 class Encoder:
     """Wraps a sentence-transformers model; returns L2-normalized vectors (dot = cosine)."""

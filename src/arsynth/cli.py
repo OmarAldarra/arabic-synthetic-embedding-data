@@ -52,8 +52,14 @@ def run_steps(names: list[str], cfg: dict) -> None:
         log.info("=== %s done in %.1fs ===", name, time.time() - start)
 
 
+# Libraries that log every HTTP request or model file check at INFO level.
+NOISY_LOGGERS = ("httpx", "httpx2", "httpcore", "huggingface_hub", "sentence_transformers", "transformers")
+
+
 def setup_logging() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s", datefmt="%H:%M:%S")
+    for name in NOISY_LOGGERS:
+        logging.getLogger(name).setLevel(logging.WARNING)
 
 
 def run_single(name: str) -> None:

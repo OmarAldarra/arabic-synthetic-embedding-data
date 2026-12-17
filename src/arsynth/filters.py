@@ -191,11 +191,11 @@ def run(cfg: dict) -> None:
 
     encoder = None
     if fcfg.get("roundtrip", {}).get("enabled", True) or fcfg.get("dedup_threshold"):
-        from arsynth.embed import Encoder
+        from arsynth.embed import load_encoder
 
         device = resolve_device(cfg.get("device", "auto"))
         log.info("Loading %s on %s", cfg["embedding"]["model"], device)
-        encoder = Encoder(cfg["embedding"], device)
+        encoder = load_encoder(cfg["embedding"], device)
 
     judge_fn = None
     judge_cfg = fcfg.get("llm_judge", {})

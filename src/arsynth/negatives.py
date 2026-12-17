@@ -68,7 +68,7 @@ def run(cfg: dict) -> None:
     import json
 
     from arsynth.config import resolve_device
-    from arsynth.embed import Encoder
+    from arsynth.embed import load_encoder
     from arsynth.jsonl import read_jsonl, write_jsonl
 
     ncfg = cfg["negatives"]
@@ -84,7 +84,7 @@ def run(cfg: dict) -> None:
     queries = [q for q in read_jsonl(out_dir / "queries.jsonl") if q["split"] in wanted]
     log.info("Mining negatives for %d queries among %d passages", len(queries), len(chunks))
 
-    encoder = Encoder(cfg["embedding"], resolve_device(cfg.get("device", "auto")))
+    encoder = load_encoder(cfg["embedding"], resolve_device(cfg.get("device", "auto")))
     query_vecs = encoder.encode_queries([q["text"] for q in queries])
     passage_vecs = encoder.encode_passages([c["text"] for c in chunks])
     records = mine(queries, chunks, query_vecs, passage_vecs, ncfg, cfg.get("seed", 42))
