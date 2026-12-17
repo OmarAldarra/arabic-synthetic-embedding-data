@@ -121,7 +121,6 @@ def main() -> None:
     args = parser.parse_args()
 
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
-    logging.getLogger("httpx").setLevel(logging.WARNING)  # hide one log line per request
     cfg = load_config(args.config, args.set)
     gen = cfg["generation"]
     out_dir = Path(cfg["output_dir"])
@@ -131,6 +130,9 @@ def main() -> None:
         chunks = chunks[: gen["max_chunks"]]  # try a few chunks before paying for all
     prompts = load_prompts(gen["prompts_dir"], [t for t, n in gen["queries_per_chunk"].items() if n > 0])
     client = make_client(gen)
+    # Hide the one-line log per request; set after the client is made, because
+    # importing openai configures this logger.
+    logging.getLogger("httpx").setLevel(logging.WARNING)
     log.info("Model %s at %s", gen["model"], client.base_url)
     try:
         stats = asyncio.run(generate(chunks, gen, prompts, client, out_dir / "queries_raw.jsonl"))
