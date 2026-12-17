@@ -10,6 +10,16 @@ extraction:
   min_chars: 50              # skip files with less text (usually scanned PDFs)
   pdf_rtl_fix: auto          # auto | on | off: repair reversed Arabic in PDFs
 
+cleaning:
+  remove_diacritics: true    # تشكيل: كِتَاب -> كتاب
+  remove_tatweel: true       # كـتـاب -> كتاب
+  remove_repeated_lines: true  # page headers / footers
+  join_wrapped_lines: true   # rebuild paragraphs that PDFs break into lines
+  heading_max_chars: 50      # shorter lines are kept as headings
+  min_chars: 200             # drop documents shorter than this after cleaning
+  min_arabic_ratio: 0.5      # drop documents that are mostly not Arabic
+  max_odd_ratio: 0.02        # drop documents with broken PDF-font characters
+
 chunking:                    # replace with the values from Rahaf's report
   max_tokens: 350
   overlap_tokens: 50
