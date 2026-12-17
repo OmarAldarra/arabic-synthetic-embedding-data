@@ -148,20 +148,10 @@ def iter_documents(
         }
 
 
-def main() -> None:
-    """Run this step alone: python -m arsynth.extract [--config ...] [--set key=value]"""
-    import argparse
-
-    from arsynth.config import load_config
+def run(cfg: dict) -> None:
+    """Extract text from every file in input_dir -> documents.jsonl."""
     from arsynth.jsonl import write_jsonl
 
-    parser = argparse.ArgumentParser(description="Extract text from a document folder.")
-    parser.add_argument("--config", default="configs/default.yaml")
-    parser.add_argument("--set", action="append", default=[], help="override, e.g. input_dir=docs")
-    args = parser.parse_args()
-
-    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
-    cfg = load_config(args.config, args.set)
     options = cfg.get("extraction", {})
     docs = iter_documents(
         cfg["input_dir"],
@@ -174,4 +164,6 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    from arsynth.cli import run_single
+
+    run_single("extract")

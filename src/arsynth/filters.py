@@ -175,21 +175,12 @@ def summarize(kept, rejected) -> dict:
     }
 
 
-def main() -> None:
-    """Run this step alone: python -m arsynth.filters [--config ...] [--set key=value]"""
-    import argparse
-
-    from arsynth.config import load_config, resolve_device
+def run(cfg: dict) -> None:
+    """Filter queries_raw.jsonl -> queries.jsonl (+ rejected, stats, splits.json)."""
+    from arsynth.config import resolve_device
     from arsynth.jsonl import read_jsonl, write_jsonl
     from arsynth.split import assign_splits
 
-    parser = argparse.ArgumentParser(description="Filter generated queries.")
-    parser.add_argument("--config", default="configs/default.yaml")
-    parser.add_argument("--set", action="append", default=[])
-    args = parser.parse_args()
-
-    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
-    cfg = load_config(args.config, args.set)
     out_dir = Path(cfg["output_dir"])
     fcfg = cfg["filtering"]
 
@@ -232,4 +223,6 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    from arsynth.cli import run_single
+
+    run_single("filter")

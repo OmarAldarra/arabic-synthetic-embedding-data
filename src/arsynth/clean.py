@@ -124,20 +124,10 @@ def clean_documents(docs, cfg: dict):
         yield {**doc, "text": text, "n_chars": len(text), **stats}
 
 
-def main() -> None:
-    """Run this step alone: python -m arsynth.clean [--config ...] [--set key=value]"""
-    import argparse
-
-    from arsynth.config import load_config
+def run(cfg: dict) -> None:
+    """Clean documents.jsonl -> documents_clean.jsonl."""
     from arsynth.jsonl import read_jsonl, write_jsonl
 
-    parser = argparse.ArgumentParser(description="Clean extracted documents.")
-    parser.add_argument("--config", default="configs/default.yaml")
-    parser.add_argument("--set", action="append", default=[])
-    args = parser.parse_args()
-
-    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
-    cfg = load_config(args.config, args.set)
     out_dir = Path(cfg["output_dir"])
     docs = read_jsonl(out_dir / "documents.jsonl")
     count = write_jsonl(out_dir / "documents_clean.jsonl", clean_documents(docs, cfg["cleaning"]))
@@ -145,4 +135,6 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    from arsynth.cli import run_single
+
+    run_single("clean")

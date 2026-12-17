@@ -24,6 +24,7 @@ class FakeClient:
         self.calls = []
         self.chat = SimpleNamespace(completions=SimpleNamespace(create=self.create))
         self.answer = answer
+        self.base_url = "fake://server"
 
     async def create(self, **kwargs):
         self.calls.append(kwargs)

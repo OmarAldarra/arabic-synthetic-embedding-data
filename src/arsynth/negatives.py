@@ -63,22 +63,14 @@ def mine(queries: list[dict], chunks: list[dict], query_vecs, passage_vecs, cfg:
         }
 
 
-def main() -> None:
-    """Run this step alone: python -m arsynth.negatives [--config ...] [--set key=value]"""
-    import argparse
+def run(cfg: dict) -> None:
+    """Mine hard negatives for training queries -> negatives.jsonl."""
     import json
 
-    from arsynth.config import load_config, resolve_device
+    from arsynth.config import resolve_device
     from arsynth.embed import Encoder
     from arsynth.jsonl import read_jsonl, write_jsonl
 
-    parser = argparse.ArgumentParser(description="Mine hard negatives for training queries.")
-    parser.add_argument("--config", default="configs/default.yaml")
-    parser.add_argument("--set", action="append", default=[])
-    args = parser.parse_args()
-
-    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
-    cfg = load_config(args.config, args.set)
     ncfg = cfg["negatives"]
     out_dir = Path(cfg["output_dir"])
     if not ncfg.get("enabled", True):
@@ -103,4 +95,6 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    from arsynth.cli import run_single
+
+    run_single("negatives")
