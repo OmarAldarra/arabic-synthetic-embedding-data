@@ -15,6 +15,8 @@ from arsynth.llm import chat_json
 
 log = logging.getLogger(__name__)
 
+FATAL_STATUS = {401, 403, 404}
+
 
 def load_prompts(prompts_dir: str | Path, query_types: Iterable[str]) -> dict[str, str]:
     prompts_dir = Path(prompts_dir)
@@ -68,7 +70,11 @@ async def generate(chunks: list[dict], cfg: dict, prompts: dict, client, out_pat
             async with semaphore:  # at most max_concurrency requests at the same time
                 try:
                     answer, tokens = await chat_json(client, cfg, prompts["system"], user)
-                except Exception as error:  # noqa: BLE001 - log it, keep going, retry next run
+                except Exception as error:
+                    # Wrong key (401), no access (403) or unknown model (404): every other
+                    # request will fail the same way, so stop now instead of trying them all.
+                    if getattr(error, "status_code", None) in FATAL_STATUS:
+                        raise
                     stats["failed"] += 1
                     log.warning("Failed %s/%s: %s", chunk["chunk_id"], query_type, error)
                     return

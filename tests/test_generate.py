@@ -3,6 +3,8 @@ import json
 from pathlib import Path
 from types import SimpleNamespace
 
+import pytest
+
 from arsynth.generate import clean_queries, generate, load_prompts, render
 from arsynth.jsonl import read_jsonl
 from arsynth.llm import parse_json
@@ -80,3 +82,16 @@ def test_generate_writes_records_and_resumes(tmp_path):
     client2 = FakeClient(fake_answer)
     asyncio.run(generate(CHUNKS, CFG, prompts, client2, out))
     assert client2.calls == []
+
+
+class AuthError(Exception):
+    status_code = 401
+
+
+def test_generate_stops_on_wrong_api_key(tmp_path):
+    def refuse(prompt):
+        raise AuthError("Incorrect API key provided")
+
+    prompts = load_prompts(PROMPTS_DIR, CFG["queries_per_chunk"])
+    with pytest.raises(AuthError):
+        asyncio.run(generate(CHUNKS, CFG, prompts, FakeClient(refuse), tmp_path / "q.jsonl"))
