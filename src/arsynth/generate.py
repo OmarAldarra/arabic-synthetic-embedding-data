@@ -130,9 +130,10 @@ def main() -> None:
         chunks = chunks[: gen["max_chunks"]]  # try a few chunks before paying for all
     prompts = load_prompts(gen["prompts_dir"], [t for t, n in gen["queries_per_chunk"].items() if n > 0])
     client = make_client(gen)
-    # Hide the one-line log per request; set after the client is made, because
-    # importing openai configures this logger.
-    logging.getLogger("httpx").setLevel(logging.WARNING)
+    # Hide the one-line log per request. The HTTP library logs under "httpx" or,
+    # in newer openai versions, "httpx2".
+    for name in ("httpx", "httpx2", "httpcore"):
+        logging.getLogger(name).setLevel(logging.WARNING)
     log.info("Model %s at %s", gen["model"], client.base_url)
     try:
         stats = asyncio.run(generate(chunks, gen, prompts, client, out_dir / "queries_raw.jsonl"))
