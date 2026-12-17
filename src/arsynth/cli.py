@@ -4,10 +4,13 @@
     arsynth run --from filter            # resume from a step (earlier outputs are reused)
     arsynth run --to chunk               # stop after a step (e.g. to inspect chunks first)
     arsynth generate --set generation.max_chunks=5
+    arsynth review                       # sample for human review -> review_sample.csv
+    arsynth review --score FILE.csv      # pass rates of the filled-in sample
     python -m arsynth.<step>             # same as "arsynth <step>"
 """
 import argparse
 import importlib
+import json
 import logging
 import sys
 import time
@@ -26,6 +29,7 @@ STEPS = {
     "filter": "arsynth.filters",
     "negatives": "arsynth.negatives",
     "export": "arsynth.export",
+    "stats": "arsynth.stats",
 }
 
 log = logging.getLogger("arsynth")
@@ -82,10 +86,23 @@ def main(argv: list[str] | None = None) -> None:
     run_parser.add_argument("--to", dest="end", choices=STEPS, default="export")
     for name in STEPS:
         add_config_arguments(commands.add_parser(name, help=f"run only the {name} step"))
+    review_parser = commands.add_parser("review", help="write a sample for human review, or score one")
+    add_config_arguments(review_parser)
+    review_parser.add_argument("--score", metavar="FILE.csv", help="score a filled-in review sheet")
 
     args = parser.parse_args(argv)
     setup_logging()
+    if args.command == "review" and args.score:
+        from arsynth.review import score_sheet
+
+        print(json.dumps(score_sheet(Path(args.score)), indent=2))
+        return
     cfg = load_config(args.config, args.set)
+    if args.command == "review":
+        from arsynth.review import run as run_review
+
+        run_review(cfg)
+        return
     names = list(STEPS)
     if args.command == "run":
         first, last = names.index(args.start), names.index(args.end)

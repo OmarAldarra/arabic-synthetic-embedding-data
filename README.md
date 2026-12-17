@@ -42,6 +42,21 @@ Delete `outputs/run1/queries_raw.jsonl` to generate again from scratch (e.g. aft
 
 Every run also saves its settings to `config_used.yaml`.
 
+## Sample dataset (Arabic Wikipedia)
+
+```bash
+pip install -e ".[sample]"
+python scripts/download_wikipedia.py --n 200          # -> data/wikipedia/*.txt + SOURCES.tsv
+arsynth run --config configs/wikipedia.yaml --to chunk
+arsynth generate --config configs/wikipedia.yaml --set generation.max_chunks=5   # check the queries
+arsynth run --config configs/wikipedia.yaml --from generate                      # all chunks + stats
+arsynth review --config configs/wikipedia.yaml        # -> outputs/wikipedia/review_sample.csv
+```
+
+Fill in `review_sample.csv` (1 or 0 in `answerable`, `natural`, `type_ok`), then
+`arsynth review --score outputs/wikipedia/review_sample.csv`. The published sample is in
+`sample/wikipedia_ar/` (see its README). Wikipedia text is CC BY-SA 4.0.
+
 ## Configuration
 
 All settings live in `configs/default.yaml`. Any value can be overridden on the
@@ -59,5 +74,5 @@ Secrets (API keys) go in `.env`, never in the YAML or the code.
 7. [x] Hard negative mining
 8. [x] Export by split (Sentence-Transformers, BEIR / MTEB) with leakage check
 9. [x] Command-line pipeline
-10. [ ] Sample dataset from Arabic Wikipedia, with statistics and review sample
+10. [x] Sample dataset from Arabic Wikipedia, with statistics and review sample
 11. [ ] Report

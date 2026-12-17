@@ -29,11 +29,21 @@ def parse_override(text: str) -> dict:
     return nested
 
 
+def read_yaml(path: str | Path) -> dict:
+    """Read a YAML file. "extends: other.yaml" starts from that file and changes only what is listed."""
+    path = Path(path)
+    with open(path, encoding="utf-8") as f:
+        cfg = yaml.safe_load(f) or {}
+    parent = cfg.pop("extends", None)
+    if parent:
+        cfg = deep_merge(read_yaml(path.parent / parent), cfg)
+    return cfg
+
+
 def load_config(path: str | Path, overrides: list[str] | None = None) -> dict:
     """Read the YAML file, apply command-line overrides, and load secrets from .env."""
     load_dotenv()  # puts OPENAI_API_KEY from .env into the environment
-    with open(path, encoding="utf-8") as f:
-        cfg = yaml.safe_load(f) or {}
+    cfg = read_yaml(path)
     for text in overrides or []:
         cfg = deep_merge(cfg, parse_override(text))
     return cfg

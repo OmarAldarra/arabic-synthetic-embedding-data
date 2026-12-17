@@ -23,6 +23,7 @@ arsynth = "arsynth.cli:main"
 
 [project.optional-dependencies]
 dev = ["pytest"]
+sample = ["datasets"]  # only for scripts/download_wikipedia.py
 
 [tool.setuptools.packages.find]
 where = ["src"]

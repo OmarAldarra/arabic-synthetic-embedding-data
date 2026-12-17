@@ -1,0 +1,7 @@
+# Sample dataset from Arabic Wikipedia. Starts from default.yaml and changes only these values.
+#   python scripts/download_wikipedia.py
+#   arsynth run --config configs/wikipedia.yaml
+extends: default.yaml
+
+input_dir: data/wikipedia
+output_dir: outputs/wikipedia
