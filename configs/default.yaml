@@ -1,0 +1,60 @@
+# Default settings for the pipeline. Change values here, or on the command line:
+#   --set generation.model=gpt-4o --set negatives.enabled=false
+
+input_dir: data/raw          # folder of PDF / DOCX / TXT files
+output_dir: outputs/run1
+seed: 42                     # same seed -> same split and same samples
+device: auto                 # auto | cpu | cuda | mps
+
+chunking:                    # replace with the values from Rahaf's report
+  max_tokens: 350
+  overlap_tokens: 50
+  min_chars: 200
+
+generation:
+  provider: openai           # any OpenAI-compatible API (OpenAI, vLLM, Ollama)
+  model: gpt-4o-mini
+  base_url: null             # e.g. http://localhost:8000/v1 for a local model
+  temperature: 0.7
+  max_concurrency: 8         # parallel requests to the API
+  prompts_dir: prompts
+  queries_per_chunk:         # how many queries of each type per chunk
+    factual_question: 1
+    keyword_query: 1
+    paraphrase: 1
+    dialect_question: 0      # off by default; set to 1 to add dialect queries
+
+split:                       # decided per document, right after chunking
+  train: 0.8
+  dev: 0.1
+  test: 0.1
+
+filtering:
+  min_query_chars: 10
+  max_query_chars: 300
+  min_arabic_ratio: 0.7      # share of Arabic letters among all letters
+  max_lexical_overlap: 0.6   # share of query words copied from the passage
+  dialect_flag: true         # flag dialect markers, do not drop
+  dedup_threshold: 0.95      # cosine above this = near-duplicate query
+  roundtrip:
+    enabled: true
+    model: intfloat/multilingual-e5-base
+    top_k: {train: 3, dev: 20, test: 20}   # stricter on train, lenient on eval
+  llm_judge:
+    enabled: false
+    prompt_file: judge.txt
+
+negatives:                   # names follow sentence-transformers mine_hard_negatives
+  enabled: true
+  splits: [train]
+  model: intfloat/multilingual-e5-base
+  num_negatives: 3
+  range_min: 10
+  range_max: 50
+  relative_margin: 0.05
+  sampling_strategy: top     # top | random
+  cross_encoder: null
+
+review:
+  sample_size: 100
+  stratify_by: query_type
