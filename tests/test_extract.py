@@ -82,3 +82,10 @@ def test_fix_visual_arabic_line():
 def test_fix_visual_leaves_normal_text_alone():
     assert fix_visual_arabic_line(ARABIC) == ARABIC  # auto: no presentation forms
     assert fix_visual_arabic_line(VISUAL_LINE, mode="off") == VISUAL_LINE
+
+
+def test_fix_visual_brackets_and_punctuation():
+    # Visual order as stored in a real PDF: brackets mirrored, commas before words.
+    visual = "سلاسل ،الشرق نحو ، تليها ،تهامة( )سهول"
+    expected = "(سهول تهامة)، تليها ، نحو الشرق، سلاسل"
+    assert fix_visual_arabic_line(visual, mode="on") == expected

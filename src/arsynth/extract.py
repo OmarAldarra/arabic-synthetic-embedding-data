@@ -41,6 +41,20 @@ def read_docx(path: Path) -> str:
 # Normal Arabic text never uses them; PDFs often do, together with reversed word order.
 PRESENTATION_FORMS = re.compile("[\uFB50-\uFDFF\uFE70-\uFEFF]")
 
+# In visual order, brackets are stored mirrored: "(" appears as ")".
+MIRROR_BRACKETS = str.maketrans("()[]{}«»", ")(][}{»«")
+
+# In visual order, punctuation that ends a word is stored before it: "،الشرق".
+LEADING_PUNCT = re.compile(r"^([،؛؟.:!,;?]+)(.+)$")
+
+
+def _fix_visual_token(token: str) -> str:
+    token = token.translate(MIRROR_BRACKETS)
+    match = LEADING_PUNCT.match(token)
+    if match:
+        token = match.group(2) + match.group(1)
+    return token
+
 
 def fix_visual_arabic_line(line: str, mode: str = "auto") -> str:
     """Repair one PDF line stored in visual (right-to-left drawn) order.
@@ -53,7 +67,8 @@ def fix_visual_arabic_line(line: str, mode: str = "auto") -> str:
     # NFKC maps each letter shape back to the normal letter (e.g. U+FEE3 -> U+0645).
     line = unicodedata.normalize("NFKC", line)
     # Letters inside each word are already in order; only the word order is reversed.
-    return " ".join(reversed(line.split()))
+    # Then each word gets its brackets un-mirrored and its punctuation moved back to the end.
+    return " ".join(_fix_visual_token(token) for token in reversed(line.split()))
 
 
 def read_pdf(path: Path, rtl_fix: str = "auto") -> str:
