@@ -56,6 +56,11 @@ def test_parse_json_tolerates_extra_text():
     assert parse_json('Sure! {"queries": ["س"]} done') == {"queries": ["س"]}
 
 
+def test_parse_json_ignores_thinking():
+    answer = '<think>The format is {"queries": [...]}. Let me write one.</think>\n{"queries": ["س"]}'
+    assert parse_json(answer) == {"queries": ["س"]}
+
+
 def test_clean_queries_dedups_and_limits():
     assert clean_queries(["أ", "أ", " ", "ب", "ج"], 2) == ["أ", "ب"]
     assert clean_queries("not a list", 2) == []

@@ -31,9 +31,10 @@ chunking:                    # replace with the values from Rahaf's report
 generation:
   provider: openai           # any OpenAI-compatible API (OpenAI, vLLM, Ollama)
   model: gpt-4o-mini         # check the models your account offers
-  base_url: null             # e.g. http://localhost:8000/v1 for a local model
+  base_url: null             # null = OPENAI_BASE_URL from .env (or api.openai.com)
   temperature: 0.7           # null for models that do not accept it
-  json_mode: true            # ask the API for a JSON object
+  json_mode: true            # ask the API for a JSON object; false if the server refuses it
+  extra_body: null           # server-specific options, e.g. {chat_template_kwargs: {enable_thinking: false}}
   max_concurrency: 8         # parallel requests to the API
   max_retries: 5             # on rate limits and server errors
   timeout: 60                # seconds per request
