@@ -1,7 +1,13 @@
 import csv
 import json
 
-from arsynth.review import COLUMNS, score_markdown, score_sheet, stratified_sample, write_sheet
+from arsynth.review import (
+    COLUMNS,
+    score_markdown,
+    score_sheet,
+    stratified_sample,
+    write_sheet,
+)
 from arsynth.stats import compute, describe, histogram, to_markdown
 from scripts.download_wikipedia import keep_article, safe_filename
 
