@@ -78,17 +78,24 @@ async def judge(records, passages, prompt, system, gen_cfg, client) -> list[bool
     from arsynth.llm import chat_json
 
     semaphore = asyncio.Semaphore(gen_cfg.get("max_concurrency", 8))
+    done = 0
+    log.info("LLM judge: %d requests to send", len(records))
 
     async def one(record, passage):
+        nonlocal done
         async with semaphore:
             try:
                 answer, _ = await chat_json(
                     client, gen_cfg, system, render(prompt, query=record["text"], passage=passage)
                 )
-                return bool(answer.get("answerable"))
+                verdict = bool(answer.get("answerable"))
             except Exception as error:  # noqa: BLE001 - keep the query when the judge fails
                 log.warning("Judge failed for %s: %s", record["query_id"], error)
-                return None
+                verdict = None
+        done += 1
+        if done % 100 == 0:
+            log.info("LLM judge: %d/%d done", done, len(records))
+        return verdict
 
     return await asyncio.gather(*(one(r, p) for r, p in zip(records, passages, strict=True)))
 
