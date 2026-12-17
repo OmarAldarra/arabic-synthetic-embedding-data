@@ -1,0 +1,15 @@
+{
+  "train/pairs.jsonl": 952,
+  "dev/pairs.jsonl": 112,
+  "test/pairs.jsonl": 137,
+  "train/triplets.jsonl": 2814,
+  "beir/corpus.jsonl": 691,
+  "beir/queries.jsonl": 249,
+  "beir/qrels/dev.tsv": 112,
+  "beir/qrels/test.tsv": 137,
+  "documents_by_split": {
+    "train": 156,
+    "dev": 19,
+    "test": 19
+  }
+}

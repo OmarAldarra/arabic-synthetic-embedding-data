@@ -1,0 +1,126 @@
+{
+  "counts": {
+    "documents_extracted": 240,
+    "documents_after_cleaning": 194,
+    "chunks": 691,
+    "queries_generated": 2064,
+    "empty_answers": 9,
+    "queries_kept": 1201,
+    "pairs_by_split": {
+      "train": 952,
+      "dev": 112,
+      "test": 137
+    },
+    "documents_by_split": {
+      "train": 156,
+      "dev": 19,
+      "test": 19
+    },
+    "train_queries_with_negatives": 939,
+    "train_triplets": 2814,
+    "dialect_flagged": 83
+  },
+  "rejected_by_reason": {
+    "copied_from_passage": 243,
+    "judge_not_answerable": 237,
+    "roundtrip": 179,
+    "near_duplicate": 151,
+    "duplicate": 48,
+    "empty": 9,
+    "not_arabic": 5
+  },
+  "query_types": {
+    "factual_question": {
+      "generated": 684,
+      "kept": 398,
+      "kept_share": 0.582,
+      "words": {
+        "count": 398,
+        "mean": 9.1,
+        "min": 4,
+        "p5": 5,
+        "median": 9,
+        "p95": 13,
+        "max": 20
+      }
+    },
+    "keyword_query": {
+      "generated": 691,
+      "kept": 371,
+      "kept_share": 0.537,
+      "words": {
+        "count": 371,
+        "mean": 4.6,
+        "min": 2,
+        "p5": 3,
+        "median": 5,
+        "p95": 7,
+        "max": 9
+      }
+    },
+    "paraphrase": {
+      "generated": 689,
+      "kept": 432,
+      "kept_share": 0.627,
+      "words": {
+        "count": 432,
+        "mean": 12.1,
+        "min": 6,
+        "p5": 8,
+        "median": 12,
+        "p95": 17,
+        "max": 26
+      }
+    }
+  },
+  "lengths": {
+    "document_chars": {
+      "count": 194,
+      "mean": 3310.2,
+      "min": 1477,
+      "p5": 1552,
+      "median": 2842,
+      "p95": 6674,
+      "max": 7682
+    },
+    "chunk_tokens": {
+      "count": 691,
+      "mean": 289.9,
+      "min": 70,
+      "p5": 141,
+      "median": 315,
+      "p95": 348,
+      "max": 350
+    },
+    "chunk_tokens_histogram": {
+      "0-99": 12,
+      "100-199": 76,
+      "200-299": 171,
+      "300-399": 432,
+      "400+": 0
+    },
+    "query_words": {
+      "count": 1201,
+      "mean": 8.8,
+      "min": 2,
+      "p5": 3,
+      "median": 9,
+      "p95": 15,
+      "max": 26
+    },
+    "query_words_histogram": {
+      "0-2": 4,
+      "3-5": 317,
+      "6-9": 360,
+      "10-14": 433,
+      "15-19": 84,
+      "20+": 3
+    }
+  },
+  "roundtrip": {
+    "rank_1_share": 0.674,
+    "rank_le_3_share": 0.977,
+    "rejected": 179,
+    "pass_rate": 0.87
+  }
+}

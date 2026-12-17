@@ -1,0 +1,84 @@
+input_dir: data/wikipedia
+output_dir: outputs/wikipedia
+seed: 42
+device: auto
+extraction:
+  min_chars: 50
+  pdf_rtl_fix: auto
+cleaning:
+  remove_diacritics: true
+  remove_tatweel: true
+  remove_repeated_lines: true
+  join_wrapped_lines: true
+  heading_max_chars: 50
+  min_chars: 200
+  min_arabic_ratio: 0.5
+  max_odd_ratio: 0.02
+chunking:
+  strategy: sentence
+  tokenizer: intfloat/multilingual-e5-base
+  max_tokens: 350
+  overlap_tokens: 50
+  heading_max_chars: 50
+  min_chars: 200
+generation:
+  provider: openai
+  model: qwen3.6-35b-a3b
+  base_url: null
+  temperature: 0.7
+  json_mode: true
+  extra_body: null
+  max_concurrency: 8
+  requests_per_minute: 50
+  max_retries: 5
+  timeout: 60
+  max_chunks: null
+  prompts_dir: prompts
+  queries_per_chunk:
+    factual_question: 1
+    keyword_query: 1
+    paraphrase: 1
+    dialect_question: 0
+split:
+  train: 0.8
+  dev: 0.1
+  test: 0.1
+embedding:
+  model: intfloat/multilingual-e5-base
+  query_prefix: 'query: '
+  passage_prefix: 'passage: '
+  batch_size: 32
+filtering:
+  min_query_chars: 10
+  max_query_chars: 300
+  min_arabic_ratio: 0.7
+  max_lexical_overlap:
+    factual_question: 0.9
+    keyword_query: 1.0
+    paraphrase: 0.6
+    dialect_question: 0.9
+  dialect_flag: true
+  dedup_threshold: 0.95
+  roundtrip:
+    enabled: true
+    top_k:
+      train: 3
+      dev: 20
+      test: 20
+  llm_judge:
+    enabled: true
+    prompt_file: judge.txt
+negatives:
+  enabled: true
+  splits:
+  - train
+  num_negatives: 3
+  range_min: 10
+  range_max: 50
+  relative_margin: 0.05
+  sampling_strategy: top
+export:
+  eval_corpus: all
+review:
+  sample_size: 100
+  stratify_by: query_type

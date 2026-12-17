@@ -1,0 +1,249 @@
+{"_id": "d02148ccf8ee0-0-keyword_query-0", "text": "أسطورة الحصن تعريف", "metadata": {"query_type": "keyword_query", "split": "dev", "is_dialect": false}}
+{"_id": "d02148ccf8ee0-0-paraphrase-0", "text": "ما المقصود بمفهوم الدرع الواقي في السياق القومي؟", "metadata": {"query_type": "paraphrase", "split": "dev", "is_dialect": false}}
+{"_id": "d02148ccf8ee0-1-factual_question-0", "text": "متى بدأ استخدام لقب بطل المسيح؟", "metadata": {"query_type": "factual_question", "split": "dev", "is_dialect": false}}
+{"_id": "d02148ccf8ee0-1-keyword_query-0", "text": "أسطورة حصن المسيحية", "metadata": {"query_type": "keyword_query", "split": "dev", "is_dialect": false}}
+{"_id": "d02148ccf8ee0-1-paraphrase-0", "text": "من هم القادة الذين منحهم البابا لقب بطل المسيح خلال الحروب ضد الدولة العثمانية؟", "metadata": {"query_type": "paraphrase", "split": "dev", "is_dialect": false}}
+{"_id": "d02148ccf8ee0-2-factual_question-0", "text": "من يعتبر حماة للأمة والمسيحية في الأساطير القومية الألبانية؟", "metadata": {"query_type": "factual_question", "split": "dev", "is_dialect": false}}
+{"_id": "d02148ccf8ee0-2-keyword_query-0", "text": "أسطورة الحصن الألبان", "metadata": {"query_type": "keyword_query", "split": "dev", "is_dialect": false}}
+{"_id": "d02148ccf8ee0-2-paraphrase-0", "text": "كيف ينظر الألبان إلى دورهم التاريخي في حماية القيم الدينية قبل اعتناقهم الإسلام؟", "metadata": {"query_type": "paraphrase", "split": "dev", "is_dialect": false}}
+{"_id": "d0c9e266fc561-0-paraphrase-0", "text": "كم عدد المجلدات التي كتبها هذا الكاتب الفلسطيني؟", "metadata": {"query_type": "paraphrase", "split": "test", "is_dialect": false}}
+{"_id": "d0c9e266fc561-1-factual_question-0", "text": "كم عدد الكتب التي ألفها سعيد أبو الريش باللغة الإنجليزية؟", "metadata": {"query_type": "factual_question", "split": "test", "is_dialect": false}}
+{"_id": "d0d03daf9dd84-0-factual_question-0", "text": "ما اسم جزيرتين في خليج تاروت؟", "metadata": {"query_type": "factual_question", "split": "test", "is_dialect": false}}
+{"_id": "d0d03daf9dd84-0-keyword_query-0", "text": "حيوانات خليج تاروت", "metadata": {"query_type": "keyword_query", "split": "test", "is_dialect": false}}
+{"_id": "d0d03daf9dd84-0-paraphrase-0", "text": "ما اسم المكان المائي الذي يبعد عن سواحل الدمام والقطيف؟", "metadata": {"query_type": "paraphrase", "split": "test", "is_dialect": false}}
+{"_id": "d0d03daf9dd84-1-factual_question-0", "text": "ما سبب تقلص أعداد العقاب المنقط في جزيرة تاروت؟", "metadata": {"query_type": "factual_question", "split": "test", "is_dialect": false}}
+{"_id": "d0d03daf9dd84-1-keyword_query-0", "text": "انخفاض أعداد العقاب المنقط خليج تاروت", "metadata": {"query_type": "keyword_query", "split": "test", "is_dialect": false}}
+{"_id": "d0d03daf9dd84-2-keyword_query-0", "text": "أشجار الشورى خليج تاروت", "metadata": {"query_type": "keyword_query", "split": "test", "is_dialect": false}}
+{"_id": "d0d03daf9dd84-2-paraphrase-0", "text": "في أي تاريخ أُقيمت ندوة علمية حول حماية أشجار المانجروف في مدينة الخبر؟", "metadata": {"query_type": "paraphrase", "split": "test", "is_dialect": true}}
+{"_id": "d0d03daf9dd84-3-factual_question-0", "text": "كم سنة تستمر تكلفة استزراع وصيانة مساحة مساوية للمنطقة المزالة من أشجار المانجروف؟", "metadata": {"query_type": "factual_question", "split": "test", "is_dialect": false}}
+{"_id": "d0d03daf9dd84-3-keyword_query-0", "text": "تأثير الردم على أشجار المانجروف في خليج تاروت", "metadata": {"query_type": "keyword_query", "split": "test", "is_dialect": false}}
+{"_id": "d0d03daf9dd84-3-paraphrase-0", "text": "ما العواقب البيئية المباشرة الناتجة عن الاستغلال المفرط للأراضي الساحلية في منطقة الخليج المذكورة؟", "metadata": {"query_type": "paraphrase", "split": "test", "is_dialect": false}}
+{"_id": "d0d03daf9dd84-4-factual_question-0", "text": "كم مساحة حديقة المانجروف التي تنوي أرامكو وزراعة بلدية القطيف إنشاؤها؟", "metadata": {"query_type": "factual_question", "split": "test", "is_dialect": false}}
+{"_id": "d0d03daf9dd84-4-paraphrase-0", "text": "ما النسبة التقريبية لانقاص أشجار القرم في الخليج خلال الفترة من 1973 إلى 1999؟", "metadata": {"query_type": "paraphrase", "split": "test", "is_dialect": false}}
+{"_id": "d0e76c0bf761b-0-factual_question-0", "text": "متى افتتح الملك محمد السادس جامعة محمد السادس متعددة التخصصات التقنية؟", "metadata": {"query_type": "factual_question", "split": "test", "is_dialect": false}}
+{"_id": "d0e76c0bf761b-0-keyword_query-0", "text": "جامعة محمد السادس متعددة التخصصات التقنية", "metadata": {"query_type": "keyword_query", "split": "test", "is_dialect": false}}
+{"_id": "d0e76c0bf761b-0-paraphrase-0", "text": "كم بلغ مجموع الطلبة المسجلين في الجامعة خلال العام الدراسي الماضي؟", "metadata": {"query_type": "paraphrase", "split": "test", "is_dialect": false}}
+{"_id": "d0e76c0bf761b-1-paraphrase-0", "text": "في أي عام تم منح الترخيص لمؤسسة تعليمية متخصصة في علوم البيئة والزراعة؟", "metadata": {"query_type": "paraphrase", "split": "test", "is_dialect": true}}
+{"_id": "d0e76c0bf761b-2-factual_question-0", "text": "متى تم ترخيص مدرسة الهندسة المعمارية والتخطيط والتصميم في جامعة محمد السادس؟", "metadata": {"query_type": "factual_question", "split": "test", "is_dialect": false}}
+{"_id": "d0e76c0bf761b-2-paraphrase-0", "text": "في أي سنة بدأت الدراسة رسميًا في مؤسسة التعليم العالي التي تحمل اسم الملك محمد السادس؟", "metadata": {"query_type": "paraphrase", "split": "test", "is_dialect": true}}
+{"_id": "d0e76c0bf761b-4-factual_question-0", "text": "من هم المهندسون المعماريون المصممون لحرم جامعة محمد السادس متعددة التخصصات التقنية؟", "metadata": {"query_type": "factual_question", "split": "test", "is_dialect": false}}
+{"_id": "d0e76c0bf761b-4-keyword_query-0", "text": "شركاء جامعة محمد السادس متعددة التخصصات التقنية", "metadata": {"query_type": "keyword_query", "split": "test", "is_dialect": false}}
+{"_id": "d0e76c0bf761b-4-paraphrase-0", "text": "كم عدد الطلاب المتوقع انضمامهم للمشروع الإفريقي بحلول عام 2025؟", "metadata": {"query_type": "paraphrase", "split": "test", "is_dialect": false}}
+{"_id": "d0e76c0bf761b-5-factual_question-0", "text": "ما عدد مقاعد قصر المؤتمرات في جامعة محمد السادس متعددة التخصصات التقنية؟", "metadata": {"query_type": "factual_question", "split": "test", "is_dialect": false}}
+{"_id": "d0e76c0bf761b-5-keyword_query-0", "text": "مستوى الاستدامة لحرم جامعة محمد السادس", "metadata": {"query_type": "keyword_query", "split": "test", "is_dialect": false}}
+{"_id": "d0e76c0bf761b-5-paraphrase-0", "text": "ما هو عدد النقاط التي حصل عليها الحرم الجامعي من نظام تقييم الاستدامة؟", "metadata": {"query_type": "paraphrase", "split": "test", "is_dialect": false}}
+{"_id": "d1c09085729cb-0-factual_question-0", "text": "متى افتتح المبنى الجديد لمستشفى الشهيد أبو يوسف النجار؟", "metadata": {"query_type": "factual_question", "split": "test", "is_dialect": false}}
+{"_id": "d1c09085729cb-0-keyword_query-0", "text": "مجزرة مستشفى أبو يوسف النجار 2014", "metadata": {"query_type": "keyword_query", "split": "test", "is_dialect": false}}
+{"_id": "d1c09085729cb-1-keyword_query-0", "text": "سعة مستشفى الشهيد أبو يوسف النجار", "metadata": {"query_type": "keyword_query", "split": "test", "is_dialect": false}}
+{"_id": "d1c6d7f8bd4e8-0-factual_question-0", "text": "من كتب رواية ذي بيغيلد؟", "metadata": {"query_type": "factual_question", "split": "test", "is_dialect": false}}
+{"_id": "d1c6d7f8bd4e8-0-keyword_query-0", "text": "فيلم ذي بيغيلد صوفيا كوبولا", "metadata": {"query_type": "keyword_query", "split": "test", "is_dialect": false}}
+{"_id": "d1c6d7f8bd4e8-1-factual_question-0", "text": "متى بدأ التصوير الرئيسي لفيلم ذي بيغلد 2017؟", "metadata": {"query_type": "factual_question", "split": "test", "is_dialect": false}}
+{"_id": "d1c6d7f8bd4e8-1-keyword_query-0", "text": "طاقم فيلم ذي بيغيلد 2017", "metadata": {"query_type": "keyword_query", "split": "test", "is_dialect": false}}
+{"_id": "d1c6d7f8bd4e8-1-paraphrase-0", "text": "في أي مدينة أمريكية تم تصوير المشاهد الداخلية للفيلم؟", "metadata": {"query_type": "paraphrase", "split": "test", "is_dialect": true}}
+{"_id": "d251efc167251-0-factual_question-0", "text": "متى تم نشر مبحث في الأخلاق لديفيد هيوم؟", "metadata": {"query_type": "factual_question", "split": "test", "is_dialect": false}}
+{"_id": "d251efc167251-0-keyword_query-0", "text": "مبحث في الأخلاق هيوم", "metadata": {"query_type": "keyword_query", "split": "test", "is_dialect": false}}
+{"_id": "d251efc167251-1-keyword_query-0", "text": "نظرية هيوم في العاطفة والأخلاق", "metadata": {"query_type": "keyword_query", "split": "test", "is_dialect": false}}
+{"_id": "d251efc167251-1-paraphrase-0", "text": "ما الذي يعتمد عليه تحديد الجدير بالثناء أو اللوم وفقًا للجملة الأخيرة المذكورة؟", "metadata": {"query_type": "paraphrase", "split": "test", "is_dialect": false}}
+{"_id": "d251efc167251-2-factual_question-0", "text": "من هو زميل هيوم في نظرية التعاطف؟", "metadata": {"query_type": "factual_question", "split": "test", "is_dialect": false}}
+{"_id": "d251efc167251-2-paraphrase-0", "text": "ما الآلية النفسية التي يرى هيوم أنها تدفعنا لتحقيق مصالح الآخرين دون أنانية؟", "metadata": {"query_type": "paraphrase", "split": "test", "is_dialect": false}}
+{"_id": "d251efc167251-3-factual_question-0", "text": "ما هو مبدأ التواصل وتبادل المشاعر عند هيوم؟", "metadata": {"query_type": "factual_question", "split": "test", "is_dialect": false}}
+{"_id": "d251efc167251-3-paraphrase-0", "text": "ما الأساس النفسي الذي بنا عليه هيوم حسه الأخلاقي بدلاً من النظرية الإلهية؟", "metadata": {"query_type": "paraphrase", "split": "test", "is_dialect": false}}
+{"_id": "d251efc167251-4-factual_question-0", "text": "ما هي الفضائل الرهبانية حسب هيوم؟", "metadata": {"query_type": "factual_question", "split": "test", "is_dialect": false}}
+{"_id": "d251efc167251-4-paraphrase-0", "text": "ما الذي يراه فيلسوف إسكتلندي سببا لرفض الصفات التي تدعو إلى الانعزال والتجرد من الملذات؟", "metadata": {"query_type": "paraphrase", "split": "test", "is_dialect": false}}
+{"_id": "d251efc167251-5-factual_question-0", "text": "ما هي الفضائل التي تعتمد على الهياكل الاجتماعية حسب هيوم؟", "metadata": {"query_type": "factual_question", "split": "test", "is_dialect": false}}
+{"_id": "d251efc167251-5-keyword_query-0", "text": "تصنيف الفضائل الطبيعية والاصطناعية عند هيوم", "metadata": {"query_type": "keyword_query", "split": "test", "is_dialect": false}}
+{"_id": "d251efc167251-6-factual_question-0", "text": "ما الفضيلة المصطنعة التي يصفها هيوم بأنها تتطلب الأمانة لسرير الزواج؟", "metadata": {"query_type": "factual_question", "split": "test", "is_dialect": false}}
+{"_id": "d251efc167251-6-keyword_query-0", "text": "فضيلة الإخلاص حسب هيوم", "metadata": {"query_type": "keyword_query", "split": "test", "is_dialect": false}}
+{"_id": "d25f85a433958-0-keyword_query-0", "text": "عبد الرحمن بن عمرو محامي مغربي", "metadata": {"query_type": "keyword_query", "split": "test", "is_dialect": false}}
+{"_id": "d25f85a433958-1-factual_question-0", "text": "متى صدر كتاب من أجل ذاكرة عادلة لعبد الرحمن بن عمرو؟", "metadata": {"query_type": "factual_question", "split": "test", "is_dialect": false}}
+{"_id": "d25f85a433958-1-keyword_query-0", "text": "كتاب من أجل ذاكرة عادلة عبد الرحمن بن عمرو", "metadata": {"query_type": "keyword_query", "split": "test", "is_dialect": false}}
+{"_id": "d2b812693388e-0-factual_question-0", "text": "من هو العالم الذي سمى فترة جومون بالزخرفة الحبلية؟", "metadata": {"query_type": "factual_question", "split": "test", "is_dialect": false}}
+{"_id": "d2b812693388e-0-keyword_query-0", "text": "فترة جومون تاريخ", "metadata": {"query_type": "keyword_query", "split": "test", "is_dialect": false}}
+{"_id": "d2b812693388e-0-paraphrase-0", "text": "متى انتهى العصر الذي سمي على طريقة زخرفة الفخار بالحبال في اليابان؟", "metadata": {"query_type": "paraphrase", "split": "test", "is_dialect": false}}
+{"_id": "d2b812693388e-1-keyword_query-0", "text": "تقسيمات فترة جومون", "metadata": {"query_type": "keyword_query", "split": "test", "is_dialect": false}}
+{"_id": "d2b812693388e-1-paraphrase-0", "text": "ما المدة التقريبية التي استغرقتها الحقبة الزمنية المعروفة باسم جومون؟", "metadata": {"query_type": "paraphrase", "split": "test", "is_dialect": false}}
+{"_id": "d2b812693388e-2-factual_question-0", "text": "كم تبعد أقرب نقطة بين كيوشو وشبه الجزيرة الكورية؟", "metadata": {"query_type": "factual_question", "split": "test", "is_dialect": false}}
+{"_id": "d2b812693388e-3-factual_question-0", "text": "من هو التيار الذي حمل الحياة البحرية الوفيرة في شمال شرق فترة جومون؟", "metadata": {"query_type": "factual_question", "split": "test", "is_dialect": false}}
+{"_id": "d2b812693388e-3-keyword_query-0", "text": "مصادر غذاء فترة جومون", "metadata": {"query_type": "keyword_query", "split": "test", "is_dialect": false}}
+{"_id": "d2b812693388e-3-paraphrase-0", "text": "ما المصدر الغذائي البحري الرئيسي الذي جلبه تيار أوياشيو للسكان في الشمال الشرقي؟", "metadata": {"query_type": "paraphrase", "split": "test", "is_dialect": false}}
+{"_id": "d2b812693388e-4-factual_question-0", "text": "متى انتهت فترة جومون المتأخر؟", "metadata": {"query_type": "factual_question", "split": "test", "is_dialect": false}}
+{"_id": "d2b812693388e-4-keyword_query-0", "text": "عصور فترة جومون", "metadata": {"query_type": "keyword_query", "split": "test", "is_dialect": false}}
+{"_id": "d2b812693388e-4-paraphrase-0", "text": "متى بدأت المرحلة الأولى من حضارة جومون؟", "metadata": {"query_type": "paraphrase", "split": "test", "is_dialect": false}}
+{"_id": "d32ae7d600f85-0-factual_question-0", "text": "متى أصبحت شليبيرودا جزءًا من مدينة فرايبورغ؟", "metadata": {"query_type": "factual_question", "split": "dev", "is_dialect": false}}
+{"_id": "d32ae7d600f85-1-factual_question-0", "text": "متى تم استبدال بيت الخبز في شليبيرودا؟", "metadata": {"query_type": "factual_question", "split": "dev", "is_dialect": false}}
+{"_id": "d32ae7d600f85-1-keyword_query-0", "text": "شليبيرودا تاريخ وتراث", "metadata": {"query_type": "keyword_query", "split": "dev", "is_dialect": false}}
+{"_id": "d32ae7d600f85-2-paraphrase-0", "text": "ما هي الهيكلية المعمارية القديمة التي بقيت قائمة داخل كنيسة القرية؟", "metadata": {"query_type": "paraphrase", "split": "dev", "is_dialect": false}}
+{"_id": "d363e395d3647-0-factual_question-0", "text": "ما هو السبيل السمعي المسؤول عن التعرف على الأصوات؟", "metadata": {"query_type": "factual_question", "split": "dev", "is_dialect": false}}
+{"_id": "d363e395d3647-0-paraphrase-0", "text": "ما المسار المسؤول عن تحديد مكان مصدر الصوت في الدماغ؟", "metadata": {"query_type": "paraphrase", "split": "dev", "is_dialect": false}}
+{"_id": "d363e395d3647-2-factual_question-0", "text": "منطقة في الدماغ مسؤولة عن إنتاج الكلام؟", "metadata": {"query_type": "factual_question", "split": "dev", "is_dialect": false}}
+{"_id": "d363e395d3647-2-keyword_query-0", "text": "نماذج معالجة اللغة في الدماغ", "metadata": {"query_type": "keyword_query", "split": "dev", "is_dialect": false}}
+{"_id": "d363e395d3647-2-paraphrase-0", "text": "ما هو المبنى العصبي المسؤول عن توليد النطق اللفظي؟", "metadata": {"query_type": "paraphrase", "split": "dev", "is_dialect": false}}
+{"_id": "d47d39083f0d3-0-factual_question-0", "text": "متى ولد السائق دانيل ريكاردو؟", "metadata": {"query_type": "factual_question", "split": "dev", "is_dialect": false}}
+{"_id": "d47d39083f0d3-0-keyword_query-0", "text": "دانيل ريكاردو فريق مكلارين الحالي", "metadata": {"query_type": "keyword_query", "split": "dev", "is_dialect": false}}
+{"_id": "d47d39083f0d3-1-factual_question-0", "text": "من وصف دانيل ريكاردو بأنه غير المعقول والذكي جدا جدا والمحترم جدا؟", "metadata": {"query_type": "factual_question", "split": "dev", "is_dialect": false}}
+{"_id": "d47d39083f0d3-1-keyword_query-0", "text": "أول فوز لريكاردو في الفورمولا 1", "metadata": {"query_type": "keyword_query", "split": "dev", "is_dialect": false}}
+{"_id": "d47d39083f0d3-1-paraphrase-0", "text": "ما السباق الذي أوقف هيمنة فريق مرسيدس في ذلك الموسم؟", "metadata": {"query_type": "paraphrase", "split": "dev", "is_dialect": false}}
+{"_id": "d4db8e1932e9c-0-factual_question-0", "text": "من هو مكتشف مدينة الكرو الأثرية؟", "metadata": {"query_type": "factual_question", "split": "test", "is_dialect": false}}
+{"_id": "d4db8e1932e9c-1-factual_question-0", "text": "من هي الملكة التي يحتمل أن تحتوي هرم كاشا على جثمانها؟", "metadata": {"query_type": "factual_question", "split": "test", "is_dialect": false}}
+{"_id": "d4db8e1932e9c-1-paraphrase-0", "text": "أين يقع أقدم مدفن في موقع الكرو؟", "metadata": {"query_type": "paraphrase", "split": "test", "is_dialect": false}}
+{"_id": "d4db8e1932e9c-2-paraphrase-0", "text": "لمن يعود بناء المبنى المقام غرب هرم كاشتا وجنوب التلال؟", "metadata": {"query_type": "paraphrase", "split": "test", "is_dialect": false}}
+{"_id": "d4db8e1932e9c-3-keyword_query-0", "text": "مقابر الخيول في مروي", "metadata": {"query_type": "keyword_query", "split": "test", "is_dialect": false}}
+{"_id": "d4db8e1932e9c-3-paraphrase-0", "text": "من هي القرينة الملكية التي دفنت في البناء ذو الرقم 52؟", "metadata": {"query_type": "paraphrase", "split": "test", "is_dialect": false}}
+{"_id": "d4e00eceb3f28-0-factual_question-0", "text": "متى سميت تلمسان بهذا الاسم؟", "metadata": {"query_type": "factual_question", "split": "dev", "is_dialect": false}}
+{"_id": "d4e00eceb3f28-0-paraphrase-0", "text": "ما هي التسمية التي أطلقها جورج مارصي على المدينة الجزائرية الواقعة شمال غرب البلاد؟", "metadata": {"query_type": "paraphrase", "split": "dev", "is_dialect": false}}
+{"_id": "d4e00eceb3f28-1-factual_question-0", "text": "من هو العالم الذي يرى أن اسم تلمسان يعني المنبع الجاف؟", "metadata": {"query_type": "factual_question", "split": "dev", "is_dialect": false}}
+{"_id": "d4e00eceb3f28-1-keyword_query-0", "text": "تسمية مدينة تلمسان", "metadata": {"query_type": "keyword_query", "split": "dev", "is_dialect": false}}
+{"_id": "d4e00eceb3f28-2-factual_question-0", "text": "من قاد قدوم العرب المسلمين إلى تلمسان عام 671م؟", "metadata": {"query_type": "factual_question", "split": "dev", "is_dialect": false}}
+{"_id": "d4e00eceb3f28-2-keyword_query-0", "text": "معنى اسم تلمسان تاريخي", "metadata": {"query_type": "keyword_query", "split": "dev", "is_dialect": false}}
+{"_id": "d4e00eceb3f28-2-paraphrase-0", "text": "ما هي التسمية القديمة التي كانت تُطلق على مدينة تلمسان قبل اعتماد الاسم الحالي؟", "metadata": {"query_type": "paraphrase", "split": "dev", "is_dialect": false}}
+{"_id": "d4e00eceb3f28-3-factual_question-0", "text": "متى حاصر المرابطون مدينة تلمسان؟", "metadata": {"query_type": "factual_question", "split": "dev", "is_dialect": false}}
+{"_id": "d4e00eceb3f28-3-keyword_query-0", "text": "حكام تلمسان عبر التاريخ", "metadata": {"query_type": "keyword_query", "split": "dev", "is_dialect": false}}
+{"_id": "d4e00eceb3f28-3-paraphrase-0", "text": "من قاد الجيوش التي سيطرت على المدينة سنة 1079 ميلادي؟", "metadata": {"query_type": "paraphrase", "split": "dev", "is_dialect": false}}
+{"_id": "d4e00eceb3f28-4-factual_question-0", "text": "متى استقلت الجزائر واستعاد الفرنسيون السيطرة على تلمسان؟", "metadata": {"query_type": "factual_question", "split": "dev", "is_dialect": false}}
+{"_id": "d4e00eceb3f28-4-paraphrase-0", "text": "ما المدة التي استمر فيها حكم سلالة بني عبد الواد للمدينة؟", "metadata": {"query_type": "paraphrase", "split": "dev", "is_dialect": false}}
+{"_id": "d4e00eceb3f28-5-keyword_query-0", "text": "أعلام تلمسان", "metadata": {"query_type": "keyword_query", "split": "dev", "is_dialect": false}}
+{"_id": "d4e00eceb3f28-5-paraphrase-0", "text": "من هو المؤسس لحزب الشعب الجزائري والمناضل من أجل انفصال الجزائر عن فرنسا؟", "metadata": {"query_type": "paraphrase", "split": "dev", "is_dialect": false}}
+{"_id": "d4e00eceb3f28-6-keyword_query-0", "text": "أشهر مواليد تلمسان", "metadata": {"query_type": "keyword_query", "split": "dev", "is_dialect": false}}
+{"_id": "d4e00eceb3f28-7-factual_question-0", "text": "أين تقع رابطة كرة القدم؟", "metadata": {"query_type": "factual_question", "split": "dev", "is_dialect": false}}
+{"_id": "d4e00eceb3f28-7-keyword_query-0", "text": "الأنشطة الرياضية في تلمسان", "metadata": {"query_type": "keyword_query", "split": "dev", "is_dialect": false}}
+{"_id": "d4e00eceb3f28-7-paraphrase-0", "text": "ما اسم المبنى الرياضي الذي تستضيف فيه جمعيات متعددة من تلمسان أنشطة مثل كرة اليد والجمباز؟", "metadata": {"query_type": "paraphrase", "split": "dev", "is_dialect": false}}
+{"_id": "d4e4c182f39b0-0-factual_question-0", "text": "ما هي سرعة الضوء بالمتر في الثانية؟", "metadata": {"query_type": "factual_question", "split": "test", "is_dialect": false}}
+{"_id": "d4e4c182f39b0-0-paraphrase-0", "text": "ما هي القيمة الدقيقة لسرعة انتشار الأشعة الكهرومغناطيسية في الفراغ بوحدة المتر لكل ثانية؟", "metadata": {"query_type": "paraphrase", "split": "test", "is_dialect": false}}
+{"_id": "d4e4c182f39b0-1-factual_question-0", "text": "ما هو مصطلح المسافة الأفقية التي تقطعها الموجة الواحدة؟", "metadata": {"query_type": "factual_question", "split": "test", "is_dialect": false}}
+{"_id": "d4e4c182f39b0-1-keyword_query-0", "text": "تعريف طول الموجة", "metadata": {"query_type": "keyword_query", "split": "test", "is_dialect": false}}
+{"_id": "d4e4c182f39b0-1-paraphrase-0", "text": "ما المصطلح العلمي للبعد الأفني الذي تجتازه دورة كاملة من الموجة؟", "metadata": {"query_type": "paraphrase", "split": "test", "is_dialect": false}}
+{"_id": "d4e4c182f39b0-2-keyword_query-0", "text": "أنواع الموجات الفيزياء", "metadata": {"query_type": "keyword_query", "split": "test", "is_dialect": false}}
+{"_id": "d4e4c182f39b0-2-paraphrase-0", "text": "ما هي المسافة الفاصلة بين أعلى نقطتين متتاليتين في الموجة؟", "metadata": {"query_type": "paraphrase", "split": "test", "is_dialect": false}}
+{"_id": "d4e4c182f39b0-3-factual_question-0", "text": "ما هي وحدة قياس تردد الموجة القياسية؟", "metadata": {"query_type": "factual_question", "split": "test", "is_dialect": false}}
+{"_id": "d4e4c182f39b0-3-keyword_query-0", "text": "العلاقة بين سرعة الموجة وطولها وترددها", "metadata": {"query_type": "keyword_query", "split": "test", "is_dialect": false}}
+{"_id": "d4e4c182f39b0-3-paraphrase-0", "text": "ما هو المدة الزمنية اللازمة لحدوث دورة كاملة للحركة التذبذبية؟", "metadata": {"query_type": "paraphrase", "split": "test", "is_dialect": false}}
+{"_id": "d4f39ea88ad58-0-keyword_query-0", "text": "نادي فيشر أثليتيك تاريخ التأسيس", "metadata": {"query_type": "keyword_query", "split": "test", "is_dialect": false}}
+{"_id": "d4f39ea88ad58-0-paraphrase-0", "text": "في أي عام تم إنشاء فريق كرة القدم في منطقة برموندسي؟", "metadata": {"query_type": "paraphrase", "split": "test", "is_dialect": true}}
+{"_id": "d4f39ea88ad58-1-factual_question-0", "text": "في أي عام فاز فيشر أثليتيك بلقب الدوري الجنوبي؟", "metadata": {"query_type": "factual_question", "split": "test", "is_dialect": true}}
+{"_id": "d4f39ea88ad58-1-keyword_query-0", "text": "إنجازات نادي فيشر أثليتيك", "metadata": {"query_type": "keyword_query", "split": "test", "is_dialect": false}}
+{"_id": "d4f39ea88ad58-2-paraphrase-0", "text": "في أي عام توقف نشاط فريق فيشر أثليتيك؟", "metadata": {"query_type": "paraphrase", "split": "test", "is_dialect": true}}
+{"_id": "d53412cbe180d-0-keyword_query-0", "text": "سلالة البوريون حكم دمشق", "metadata": {"query_type": "keyword_query", "split": "test", "is_dialect": false}}
+{"_id": "d53412cbe180d-1-keyword_query-0", "text": "نهاية الدولة البورية في دمشق", "metadata": {"query_type": "keyword_query", "split": "test", "is_dialect": false}}
+{"_id": "d53412cbe180d-1-paraphrase-0", "text": "كم عدد الذين قتلوا في دمشق عام 1129م؟", "metadata": {"query_type": "paraphrase", "split": "test", "is_dialect": false}}
+{"_id": "d5a30d807264e-0-factual_question-0", "text": "من هو المهندس المعماري الذي صمم مبنى متحف الشرطة المدنية؟", "metadata": {"query_type": "factual_question", "split": "test", "is_dialect": false}}
+{"_id": "d5a30d807264e-0-keyword_query-0", "text": "متحف الشرطة المدنية ريو دي جانيرو", "metadata": {"query_type": "keyword_query", "split": "test", "is_dialect": false}}
+{"_id": "d5a30d807264e-0-paraphrase-0", "text": "في أي سنة بدأت الزيارات العامة لمتحف ريو دي جانيرو؟", "metadata": {"query_type": "paraphrase", "split": "test", "is_dialect": true}}
+{"_id": "d5a30d807264e-1-factual_question-0", "text": "متى تم إضافة مجموعة متحف السحر الأسود للقائمة الأولية لمعالم التراث الوطني في البرازيل؟", "metadata": {"query_type": "factual_question", "split": "test", "is_dialect": false}}
+{"_id": "d5a30d807264e-1-paraphrase-0", "text": "متى توقف عرض مجموعة السحر الأسود على الزوار؟", "metadata": {"query_type": "paraphrase", "split": "test", "is_dialect": false}}
+{"_id": "d5a83af63e6af-0-factual_question-0", "text": "متى توفيت إليانور من أنجو؟", "metadata": {"query_type": "factual_question", "split": "dev", "is_dialect": false}}
+{"_id": "d5a83af63e6af-0-keyword_query-0", "text": "إليانور من أنجو ملكة صقلية", "metadata": {"query_type": "keyword_query", "split": "dev", "is_dialect": false}}
+{"_id": "d5a83af63e6af-1-paraphrase-0", "text": "من كانت الزوجة التي أنجبت تسعة أولاد لـ فريدريكو؟", "metadata": {"query_type": "paraphrase", "split": "dev", "is_dialect": false}}
+{"_id": "d6f78c417002b-0-keyword_query-0", "text": "أرند كروغر مقولة ميونيخ", "metadata": {"query_type": "keyword_query", "split": "dev", "is_dialect": false}}
+{"_id": "d6f78c417002b-0-paraphrase-0", "text": "من هو الأكاديمي الذي ادعى أن الرياضيين الإسرائيليين في مذبحة ميونخ ارتكبوا انتحارا؟", "metadata": {"query_type": "paraphrase", "split": "dev", "is_dialect": false}}
+{"_id": "d6f78c417002b-1-factual_question-0", "text": "متى تم تكريم أرند كروغر في فيستكريفت الدولي؟", "metadata": {"query_type": "factual_question", "split": "dev", "is_dialect": false}}
+{"_id": "d6f78c417002b-1-keyword_query-0", "text": "كتب أرند كروغر", "metadata": {"query_type": "keyword_query", "split": "dev", "is_dialect": false}}
+{"_id": "d827de117b2df-0-keyword_query-0", "text": "أول من التقط صورة للمسجد الحرام", "metadata": {"query_type": "keyword_query", "split": "dev", "is_dialect": false}}
+{"_id": "d827de117b2df-0-paraphrase-0", "text": "من هو الشخص الذي التقط الصورة الأولى للضريح النبوي الشريف؟", "metadata": {"query_type": "paraphrase", "split": "dev", "is_dialect": false}}
+{"_id": "d827de117b2df-1-keyword_query-0", "text": "أول صورة لمكة محمد صادق بيه", "metadata": {"query_type": "keyword_query", "split": "dev", "is_dialect": false}}
+{"_id": "d827de117b2df-2-factual_question-0", "text": "في أي مدينة حصلت الدورة الثالثة لجمعية الجغرافيين الدوليين عام 1881؟", "metadata": {"query_type": "factual_question", "split": "dev", "is_dialect": true}}
+{"_id": "d827de117b2df-2-keyword_query-0", "text": "محمد صادق بيه أول تصوير للحرم النبوي", "metadata": {"query_type": "keyword_query", "split": "dev", "is_dialect": false}}
+{"_id": "d827de117b2df-2-paraphrase-0", "text": "ما الوسيلة التقنية التي استخدمها محمد صادق بيه في التقاط صور الحرم النبوي الشريف من الداخل؟", "metadata": {"query_type": "paraphrase", "split": "dev", "is_dialect": false}}
+{"_id": "d827de117b2df-3-factual_question-0", "text": "متى التقط محمد صادق بيه أول صورة لمكة؟", "metadata": {"query_type": "factual_question", "split": "dev", "is_dialect": false}}
+{"_id": "d85e842d083c6-0-factual_question-0", "text": "متى ألقى ياسر عرفات خطابه عن أغورات العملة في جنيف؟", "metadata": {"query_type": "factual_question", "split": "test", "is_dialect": false}}
+{"_id": "d85e842d083c6-0-keyword_query-0", "text": "جدل أغورة ياسر عرفات", "metadata": {"query_type": "keyword_query", "split": "test", "is_dialect": false}}
+{"_id": "d85e842d083c6-0-paraphrase-0", "text": "ما هي النظرية التي نشرها ياسر عرفات أمام مجلس الأمن الدولي في عام 1990؟", "metadata": {"query_type": "paraphrase", "split": "test", "is_dialect": false}}
+{"_id": "d85e842d083c6-1-factual_question-0", "text": "من صمم عملة 10 اغورة؟", "metadata": {"query_type": "factual_question", "split": "test", "is_dialect": false}}
+{"_id": "d85e842d083c6-1-keyword_query-0", "text": "تصميم عملة 10 اغورة", "metadata": {"query_type": "keyword_query", "split": "test", "is_dialect": false}}
+{"_id": "d85e842d083c6-1-paraphrase-0", "text": "ما السبب الذي ذكره بنك إسرائيل لاختيار تصميم العملة ذات القيمة العشرة؟", "metadata": {"query_type": "paraphrase", "split": "test", "is_dialect": false}}
+{"_id": "d8c294a16a60f-0-factual_question-0", "text": "من قاد الغزو النورماني لمالطا عام 1091؟", "metadata": {"query_type": "factual_question", "split": "dev", "is_dialect": false}}
+{"_id": "d8c294a16a60f-0-keyword_query-0", "text": "نتائج الغزو النورماني لمالطا", "metadata": {"query_type": "keyword_query", "split": "dev", "is_dialect": false}}
+{"_id": "d8c294a16a60f-1-paraphrase-0", "text": "ما الاسم الذي أطلقه روجر على المستوطنة التي وعد ببنائها للمسيحيين المفرج عنهم؟", "metadata": {"query_type": "paraphrase", "split": "dev", "is_dialect": false}}
+{"_id": "d8c294a16a60f-2-keyword_query-0", "text": "مارغاريتوس من برينديسي كونت مالطا", "metadata": {"query_type": "keyword_query", "split": "dev", "is_dialect": false}}
+{"_id": "d8c294a16a60f-2-paraphrase-0", "text": "من أوّل من تولى منصب كونت في جزيرة مالطا؟", "metadata": {"query_type": "paraphrase", "split": "dev", "is_dialect": false}}
+{"_id": "da5b95d3d6842-0-factual_question-0", "text": "من قام بتأليف موسيقى الفيلم التصويرية لفيلم هولك؟", "metadata": {"query_type": "factual_question", "split": "dev", "is_dialect": false}}
+{"_id": "da5b95d3d6842-0-keyword_query-0", "text": "إيرادات فيلم هولك", "metadata": {"query_type": "keyword_query", "split": "dev", "is_dialect": false}}
+{"_id": "db37109154f0d-0-factual_question-0", "text": "من هو رئيس وزراء روديسيا الذي استمر في المنصب بعد إعلان الاستقلال؟", "metadata": {"query_type": "factual_question", "split": "test", "is_dialect": false}}
+{"_id": "db37109154f0d-0-paraphrase-0", "text": "ما الإجراء البحري الذي منع وصول المواد البترولية إلى تلك الدولة الأفريقية عبر ميناء موزمبيقي؟", "metadata": {"query_type": "paraphrase", "split": "test", "is_dialect": false}}
+{"_id": "db37109154f0d-1-factual_question-0", "text": "متى وصل وزير التجارة والصناعة الروديسي لإعلان وصول ناقلة النفط؟", "metadata": {"query_type": "factual_question", "split": "test", "is_dialect": false}}
+{"_id": "db37109154f0d-1-keyword_query-0", "text": "وصول ناقلات النفط لميناء بيرا 1966", "metadata": {"query_type": "keyword_query", "split": "test", "is_dialect": false}}
+{"_id": "db37109154f0d-1-paraphrase-0", "text": "ما الاسم الذي يُطلق على الميناء الذي يتصل بخط أنابيب يوصل الوقود إلى روديسيا؟", "metadata": {"query_type": "paraphrase", "split": "test", "is_dialect": false}}
+{"_id": "db37109154f0d-2-paraphrase-0", "text": "ما اسم الوحدة البحرية التي شكلتها القوات البريطانية في الأول من مارس لمراقبة الشحن؟", "metadata": {"query_type": "paraphrase", "split": "test", "is_dialect": false}}
+{"_id": "db37109154f0d-3-factual_question-0", "text": "كم عدد الطلعات الجوية التي نفذتها HMS Aegis خلال 71 يومًا؟", "metadata": {"query_type": "factual_question", "split": "test", "is_dialect": false}}
+{"_id": "db37109154f0d-3-keyword_query-0", "text": "إحصائيات دورية بيرا 1964-1966", "metadata": {"query_type": "keyword_query", "split": "test", "is_dialect": false}}
+{"_id": "db37109154f0d-3-paraphrase-0", "text": "كم عدد الأيام التي استغرقتها العملية العسكرية المذكورة؟", "metadata": {"query_type": "paraphrase", "split": "test", "is_dialect": false}}
+{"_id": "db37109154f0d-4-factual_question-0", "text": "ما هو رقم قرار مجلس الأمن الذي أصدر بعد حادثة جوانا الخامس؟", "metadata": {"query_type": "factual_question", "split": "test", "is_dialect": false}}
+{"_id": "db37109154f0d-4-paraphrase-0", "text": "ما اسم السفينة الفرنسية التي أدت حادثة لها إلى تعديل قواعد الاشتباك؟", "metadata": {"query_type": "paraphrase", "split": "test", "is_dialect": false}}
+{"_id": "db37109154f0d-5-factual_question-0", "text": "متى أزيلت الدورية رسميا عن بيرا؟", "metadata": {"query_type": "factual_question", "split": "test", "is_dialect": false}}
+{"_id": "db37109154f0d-6-factual_question-0", "text": "كم عدد السفن التي شاركت في عملية دورية بيرا؟", "metadata": {"query_type": "factual_question", "split": "test", "is_dialect": false}}
+{"_id": "db37109154f0d-6-keyword_query-0", "text": "تكلفة عملية دورية بيرا", "metadata": {"query_type": "keyword_query", "split": "test", "is_dialect": false}}
+{"_id": "db37109154f0d-6-paraphrase-0", "text": "ما عدد السفن التي مُنعت من الاستمرار في رحلتها خلال المهمة البحرية؟", "metadata": {"query_type": "paraphrase", "split": "test", "is_dialect": false}}
+{"_id": "db72c99fd0fff-0-factual_question-0", "text": "ما هو المكون الرئيسي لتحضير عش البلبل؟", "metadata": {"query_type": "factual_question", "split": "dev", "is_dialect": false}}
+{"_id": "db72c99fd0fff-0-paraphrase-0", "text": "ما هي المادة الأساسية التي يصنع منها هذا النوع من المعجنات الشرقية؟", "metadata": {"query_type": "paraphrase", "split": "dev", "is_dialect": false}}
+{"_id": "db72c99fd0fff-1-factual_question-0", "text": "كم مدة ترك القطر على النار حتى يصبح كثيف القوام؟", "metadata": {"query_type": "factual_question", "split": "dev", "is_dialect": false}}
+{"_id": "db72c99fd0fff-2-factual_question-0", "text": "كم مدة خبز عش البلبل في الفرن؟", "metadata": {"query_type": "factual_question", "split": "dev", "is_dialect": false}}
+{"_id": "db72c99fd0fff-2-paraphrase-0", "text": "كم المدة الزمنية اللازمة لخبز هذه الحلوى حتى تنضج وتحمر؟", "metadata": {"query_type": "paraphrase", "split": "dev", "is_dialect": false}}
+{"_id": "dc31d53077c37-0-factual_question-0", "text": "ما هو اسم نوع السلاحف البحرية العملاقة المنقرضة من العصر الطباشيري؟", "metadata": {"query_type": "factual_question", "split": "dev", "is_dialect": false}}
+{"_id": "dc31d53077c37-0-keyword_query-0", "text": "تعريف المائي الثانوي", "metadata": {"query_type": "keyword_query", "split": "dev", "is_dialect": false}}
+{"_id": "dc31d53077c37-0-paraphrase-0", "text": "ما اسم السلحفاة البحرية العملاقة المنقرضة التي عاشت في حقبة الطباشير؟", "metadata": {"query_type": "paraphrase", "split": "dev", "is_dialect": false}}
+{"_id": "dc31d53077c37-1-keyword_query-0", "text": "واسعات الأقواس", "metadata": {"query_type": "keyword_query", "split": "dev", "is_dialect": false}}
+{"_id": "dc31d53077c37-2-factual_question-0", "text": "ما هو أقرب كائن بري للحوت؟", "metadata": {"query_type": "factual_question", "split": "dev", "is_dialect": false}}
+{"_id": "dc31d53077c37-2-keyword_query-0", "text": "تطور الحيتان من البر إلى الماء", "metadata": {"query_type": "keyword_query", "split": "dev", "is_dialect": false}}
+{"_id": "dc31d53077c37-2-paraphrase-0", "text": "ما الكائن البري الأقرب تطورياً للحيتانيات؟", "metadata": {"query_type": "paraphrase", "split": "dev", "is_dialect": false}}
+{"_id": "dc31d53077c37-3-keyword_query-0", "text": "خصائص الدب القطبي التكيف المائي", "metadata": {"query_type": "keyword_query", "split": "dev", "is_dialect": false}}
+{"_id": "dc58d8e3e4820-0-paraphrase-0", "text": "كم استمر حكم عباد لإقليم سيجستان من سنوات؟", "metadata": {"query_type": "paraphrase", "split": "test", "is_dialect": false}}
+{"_id": "dc58d8e3e4820-1-factual_question-0", "text": "متى عزل يزيد عباد عن ولاية سجستان؟", "metadata": {"query_type": "factual_question", "split": "test", "is_dialect": false}}
+{"_id": "dc58d8e3e4820-1-keyword_query-0", "text": "وفاة عباد بن زياد", "metadata": {"query_type": "keyword_query", "split": "test", "is_dialect": false}}
+{"_id": "dc58d8e3e4820-1-paraphrase-0", "text": "في أي مدينة توفى القائد الذي كان له شعر في المدح والغزل؟", "metadata": {"query_type": "paraphrase", "split": "test", "is_dialect": true}}
+{"_id": "dc58d8e3e4820-2-factual_question-0", "text": "إلى أي مدينة أرسل عبد الملك بن مروان عباد بن زياد لمواجهة المختار الثقفي؟", "metadata": {"query_type": "factual_question", "split": "test", "is_dialect": true}}
+{"_id": "dc58d8e3e4820-2-keyword_query-0", "text": "عباد بن زياد مواجهة المختار الثقفي", "metadata": {"query_type": "keyword_query", "split": "test", "is_dialect": false}}
+{"_id": "dc58d8e3e4820-2-paraphrase-0", "text": "من أمر عباد بالذهاب إلى الكوفة لمحاربة المختار الثقفي؟", "metadata": {"query_type": "paraphrase", "split": "test", "is_dialect": false}}
+{"_id": "dca1ac0856424-0-factual_question-0", "text": "من هو مخرج فيلم ستار تريك السادس البلد غير المكتشف", "metadata": {"query_type": "factual_question", "split": "dev", "is_dialect": false}}
+{"_id": "dca1ac0856424-0-keyword_query-0", "text": "ستار تريك السادس البلد غير المكتشف تاريخ الإصدار", "metadata": {"query_type": "keyword_query", "split": "dev", "is_dialect": false}}
+{"_id": "dca1ac0856424-0-paraphrase-0", "text": "في أي يوم من شهر ديسمبر لعام 1991 تم عرض الجزء السادس من سلسلة أفلام ستار تريك؟", "metadata": {"query_type": "paraphrase", "split": "dev", "is_dialect": true}}
+{"_id": "dd83ceb392907-0-factual_question-0", "text": "من قام بتسمية وسام ستانهوب؟", "metadata": {"query_type": "factual_question", "split": "test", "is_dialect": false}}
+{"_id": "dd83ceb392907-0-paraphrase-0", "text": "من هو الشخص الذي سُميت على اسمه الوسام الممنوح للإنقاذ الشجاع؟", "metadata": {"query_type": "paraphrase", "split": "test", "is_dialect": false}}
+{"_id": "dd83ceb392907-2-factual_question-0", "text": "متى بدأ إصدار وسام شرطة الجمعية الملكية الإنسانية؟", "metadata": {"query_type": "factual_question", "split": "test", "is_dialect": false}}
+{"_id": "dd83ceb392907-3-factual_question-0", "text": "من أول امرأة تحصل على وسام ستانهوب؟", "metadata": {"query_type": "factual_question", "split": "test", "is_dialect": false}}
+{"_id": "dd83ceb392907-3-paraphrase-0", "text": "من كانت المرأة الأولى التي نالت هذا التكريم البريطاني؟", "metadata": {"query_type": "paraphrase", "split": "test", "is_dialect": false}}
+{"_id": "ddb8414feeb77-0-factual_question-0", "text": "ما هو متوسط درجات الحرارة القصوى السنوي في حي المنشية الخرطوم؟", "metadata": {"query_type": "factual_question", "split": "dev", "is_dialect": false}}
+{"_id": "ddb8414feeb77-0-keyword_query-0", "text": "مناخ حي المنشية الخرطوم", "metadata": {"query_type": "keyword_query", "split": "dev", "is_dialect": false}}
+{"_id": "ddb8414feeb77-0-paraphrase-0", "text": "ما اسم الشارع الذي يحد الحي من الجهة الغربية؟", "metadata": {"query_type": "paraphrase", "split": "dev", "is_dialect": false}}
+{"_id": "ddb8414feeb77-1-keyword_query-0", "text": "مسجد سيدة سنهوري في رمضان", "metadata": {"query_type": "keyword_query", "split": "dev", "is_dialect": false}}
+{"_id": "ddb8414feeb77-1-paraphrase-0", "text": "ما هو الاسم الذي يُطلق على الحي الذي يتركز فيه العديد من الدبلوماسيين والشخصيات البارزة في العاصمة السودانية؟", "metadata": {"query_type": "paraphrase", "split": "dev", "is_dialect": false}}
+{"_id": "de5a47e45b1a3-0-keyword_query-0", "text": "مجالات عمل البرنامج الأيرلندي للتنمية", "metadata": {"query_type": "keyword_query", "split": "test", "is_dialect": false}}
+{"_id": "de5a47e45b1a3-0-paraphrase-0", "text": "من الجهة المسؤولة عن إدارة الدعم الإنمائي الرسمي في جمهورية أيرلندا؟", "metadata": {"query_type": "paraphrase", "split": "test", "is_dialect": false}}
+{"_id": "de5a47e45b1a3-1-factual_question-0", "text": "كم عدد الدول الشريكة الرئيسية للمعونة الأيرلندية؟", "metadata": {"query_type": "factual_question", "split": "test", "is_dialect": false}}
+{"_id": "de5a47e45b1a3-1-paraphrase-0", "text": "في أي عام بلغ عدد الدول المستفيدة من الدعم الثنائي الأيرلندي أكثر من ثمانين دولة؟", "metadata": {"query_type": "paraphrase", "split": "test", "is_dialect": true}}
+{"_id": "de5a47e45b1a3-2-factual_question-0", "text": "كم يبلغ إجمالي عدد موظفي الوكالة الأيرلندية؟", "metadata": {"query_type": "factual_question", "split": "test", "is_dialect": false}}
+{"_id": "de5a47e45b1a3-2-keyword_query-0", "text": "موظفي برنامج أيرلندا للتنمية ايريش", "metadata": {"query_type": "keyword_query", "split": "test", "is_dialect": false}}
+{"_id": "de5a47e45b1a3-2-paraphrase-0", "text": "ما هو العدد الكلي للعاملين في مؤسسة المعونة الأيرلندية؟", "metadata": {"query_type": "paraphrase", "split": "test", "is_dialect": false}}
+{"_id": "de5a47e45b1a3-3-factual_question-0", "text": "كم بلغت الميزانية التي خصصتها ايرلندا كمساعدة انمائية رسمية في عام 2017؟", "metadata": {"query_type": "factual_question", "split": "test", "is_dialect": false}}
+{"_id": "de5a47e45b1a3-3-keyword_query-0", "text": "ميزانية المساعدات الايرلندية 2017", "metadata": {"query_type": "keyword_query", "split": "test", "is_dialect": false}}
+{"_id": "de94ea990d93b-0-factual_question-0", "text": "متى حدث هجوم لفوف-ساندومييرز؟", "metadata": {"query_type": "factual_question", "split": "dev", "is_dialect": false}}
+{"_id": "de94ea990d93b-0-paraphrase-0", "text": "متى دارت معارك الجيش الأحمر في المناطق البولندية والأوكرانية الغربية؟", "metadata": {"query_type": "paraphrase", "split": "dev", "is_dialect": false}}
+{"_id": "de94ea990d93b-1-paraphrase-0", "text": "كم عدد الجنود الذين قتلوا أو فقدوا في صفوف القوات السوفيتية خلال العملية؟", "metadata": {"query_type": "paraphrase", "split": "dev", "is_dialect": false}}
+{"_id": "de94ea990d93b-2-paraphrase-0", "text": "في أي شهر من عام 1944 بدأ السوفيت الهجوم على مدينة ساندومييرز؟", "metadata": {"query_type": "paraphrase", "split": "dev", "is_dialect": true}}
+{"_id": "de94ea990d93b-3-paraphrase-0", "text": "من هو الباحث الذي أعاد تفسير العمليات السوفيتية في بيلوروسيا ولوفوف-برzemysl عام 1944؟", "metadata": {"query_type": "paraphrase", "split": "dev", "is_dialect": false}}
+{"_id": "de94ea990d93b-4-factual_question-0", "text": "ما هو اسم الكتاب الذي حرره راي واغنر وترجمه ليلاند فيتزر عن القوة الجوية السوفيتية؟", "metadata": {"query_type": "factual_question", "split": "dev", "is_dialect": false}}
+{"_id": "de94ea990d93b-4-paraphrase-0", "text": "في أي عام حدثت المعارك المذكورة في العنوان؟", "metadata": {"query_type": "paraphrase", "split": "dev", "is_dialect": true}}
+{"_id": "df1929d419235-0-factual_question-0", "text": "ما هو الغرض من استخدام مسارات هيئة الخدمات الصحية الوطنية؟", "metadata": {"query_type": "factual_question", "split": "dev", "is_dialect": false}}
+{"_id": "df1929d419235-0-paraphrase-0", "text": "ما الغاية من تطبيق نظام الفرز في القطاع الصحي الإنجليزي؟", "metadata": {"query_type": "paraphrase", "split": "dev", "is_dialect": false}}
+{"_id": "df1929d419235-1-factual_question-0", "text": "كم عدد خدمات الإسعاف الإنجليزية التي تستخدمها هيئة الخدمات الصحية الوطنية حاليًا؟", "metadata": {"query_type": "factual_question", "split": "dev", "is_dialect": false}}
+{"_id": "df1929d419235-1-keyword_query-0", "text": "نظام 111 في خدمة الصحة الوطنية البريطانية", "metadata": {"query_type": "keyword_query", "split": "dev", "is_dialect": false}}
+{"_id": "df1929d419235-1-paraphrase-0", "text": "كم عدد وحدات الإسعاف في إنجلترا التي تطبق نظام خدمة الصحة الوطنية حالياً؟", "metadata": {"query_type": "paraphrase", "split": "dev", "is_dialect": false}}
+{"_id": "df1929d419235-2-factual_question-0", "text": "من وافق على مسارات هيئة الخدمات الصحية الوطنية كوسيلة لتحقيق مدخرات كبيرة؟", "metadata": {"query_type": "factual_question", "split": "dev", "is_dialect": false}}
+{"_id": "df1929d419235-2-keyword_query-0", "text": "مسارات هيئة الخدمات الصحية الوطنية", "metadata": {"query_type": "keyword_query", "split": "dev", "is_dialect": false}}
+{"_id": "df1929d419235-2-paraphrase-0", "text": "في أي شهر من عام 2011 تم اعتماد المسارات من قبل الجهة الرقابية؟", "metadata": {"query_type": "paraphrase", "split": "dev", "is_dialect": true}}
+{"_id": "df1929d419235-3-factual_question-0", "text": "كم عدد المكالمات التي قللتها خدمة الإسعاف في شمال شرق البلاد شهرياً؟", "metadata": {"query_type": "factual_question", "split": "dev", "is_dialect": false}}
+{"_id": "df1929d419235-3-paraphrase-0", "text": "في أي شهر من عام 2011 تم الإعلان عن توسيع نطاق هذه المسارات؟", "metadata": {"query_type": "paraphrase", "split": "dev", "is_dialect": true}}
+{"_id": "df2f55412455a-0-factual_question-0", "text": "كم نسبة جرائم العنف والسرقة التي يرتكبها أجانب في البحرين حسب إميل نخلة؟", "metadata": {"query_type": "factual_question", "split": "dev", "is_dialect": false}}
+{"_id": "df2f55412455a-0-keyword_query-0", "text": "اسباب انخفاض معدل الجريمة في البحرين", "metadata": {"query_type": "keyword_query", "split": "dev", "is_dialect": false}}
+{"_id": "df2f55412455a-0-paraphrase-0", "text": "من هم الفاعلون الأساسيون لحوادث العنف والسرقة وفقًا لإميل نخلة؟", "metadata": {"query_type": "paraphrase", "split": "dev", "is_dialect": false}}
+{"_id": "df2f55412455a-1-factual_question-0", "text": "ما ترتيب البحرين في مؤشر مدركات الفساد لعام 2016؟", "metadata": {"query_type": "factual_question", "split": "dev", "is_dialect": false}}
+{"_id": "df2f55412455a-1-keyword_query-0", "text": "مستوى الفساد في البحرين 2016", "metadata": {"query_type": "keyword_query", "split": "dev", "is_dialect": false}}
+{"_id": "dfd2501f9715e-0-factual_question-0", "text": "في أي منطقة مناخية تقع الأراضي التي يمر عليها خط عرض 28 جنوب؟", "metadata": {"query_type": "factual_question", "split": "test", "is_dialect": true}}
+{"_id": "dfd2501f9715e-0-paraphrase-0", "text": "في أي نطاق مناخي تقع الأرض الممتدة على خط 28 درجة جنوبًا؟", "metadata": {"query_type": "paraphrase", "split": "test", "is_dialect": true}}
+{"_id": "dfd2501f9715e-1-paraphrase-0", "text": "ما هي الحدود الإدارية التي يحددها خط العرض 28 درجة جنوباً في الأرجنتين؟", "metadata": {"query_type": "paraphrase", "split": "test", "is_dialect": false}}
+{"_id": "dfdb3d9bd1081-0-factual_question-0", "text": "من هو مدرب منتخب إيطاليا في أمم أوروبا 2012؟", "metadata": {"query_type": "factual_question", "split": "dev", "is_dialect": false}}
+{"_id": "dfdb3d9bd1081-0-keyword_query-0", "text": "تشكيلة إيطاليا يورو 2012", "metadata": {"query_type": "keyword_query", "split": "dev", "is_dialect": false}}
+{"_id": "dfdb3d9bd1081-1-factual_question-0", "text": "من حكم مباراة إيطاليا وألمانيا في نصف نهائي يورو 2012؟", "metadata": {"query_type": "factual_question", "split": "dev", "is_dialect": false}}
+{"_id": "dfdb3d9bd1081-2-factual_question-0", "text": "كم عدد المتفرجين في نهائي يورو 2012 بين إيطاليا وإسبانيا؟", "metadata": {"query_type": "factual_question", "split": "dev", "is_dialect": false}}
+{"_id": "dfdb3d9bd1081-2-keyword_query-0", "text": "نتيجة نهائي يورو 2012", "metadata": {"query_type": "keyword_query", "split": "dev", "is_dialect": false}}
+{"_id": "dfebcd263e6cf-0-factual_question-0", "text": "متى نشر كتاب ابن خلدون صناع الحضارة الإسلامية؟", "metadata": {"query_type": "factual_question", "split": "dev", "is_dialect": false}}
+{"_id": "dfebcd263e6cf-0-keyword_query-0", "text": "كتب فريد العطاس", "metadata": {"query_type": "keyword_query", "split": "dev", "is_dialect": false}}
+{"_id": "dfebcd263e6cf-0-paraphrase-0", "text": "ما هو التخصص الأكاديمي الذي ينتمي إليه فريد العطاس؟", "metadata": {"query_type": "paraphrase", "split": "dev", "is_dialect": false}}
