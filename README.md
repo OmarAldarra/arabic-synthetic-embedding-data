@@ -83,9 +83,13 @@ Result of the published run (240 articles, generator and judge `qwen3.6-35b-a3b`
 | passages (chunks) | 691 |
 | queries generated | 2,064 |
 | query–passage pairs kept after filtering | **1,201** |
-| reviewed sample (99 queries) passing all three criteria | 84.8% (factual 97%, keyword 94%, paraphrase 64%) |
+| **human review**, 60 dev/test queries (20 per type), passing all three criteria | **83.3%** (95% CI 72–91%; factual 85%, keyword 90%, paraphrase 75%) |
+| model review (Claude), 99 queries from all splits, passing all three criteria | 84.8% (factual 97%, keyword 94%, paraphrase 64%) |
 
-Full numbers: `sample/wikipedia_ar/stats.md` and `quality.md`.
+Full numbers: `sample/wikipedia_ar/stats.md`, `human_review_eval_60_quality.md` (human review)
+and `quality.md` (model review). In the human review, answerable 91.7%, natural 91.7%,
+type_ok 98.3%. The main problems found: questions that depend on the passage ("this dessert",
+"last academic year"), and paraphrases that drift from what the passage says.
 
 ## Configuration
 
