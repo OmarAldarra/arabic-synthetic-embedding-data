@@ -5,6 +5,7 @@ from arsynth.review import (
     COLUMNS,
     score_markdown,
     score_sheet,
+    select,
     stratified_sample,
     write_sheet,
 )
@@ -73,3 +74,11 @@ def test_wikipedia_article_filter():
         assert not keep_article(title, "ن" * 2000, 1500, 8000), title
     assert keep_article("مارس (كوكب)", "ن" * 2000, 1500, 8000)
     assert safe_filename("الرياض/نجد: تاريخ") == "الرياض_نجد_تاريخ"
+
+
+def test_review_select_splits_and_all():
+    queries = [{"query_id": f"q{i}", "split": ["train", "dev", "test"][i % 3], "query_type": "t"} for i in range(30)]
+    chosen = select(queries, {"splits": ["dev", "test"], "sample_size": None}, seed=1)
+    assert len(chosen) == 20 and {q["split"] for q in chosen} == {"dev", "test"}
+    assert select(queries, {"splits": ["dev", "test"], "sample_size": None}, seed=1) == chosen  # same order each time
+    assert len(select(queries, {"sample_size": 6}, seed=1)) == 6

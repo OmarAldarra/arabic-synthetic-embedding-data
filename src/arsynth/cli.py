@@ -97,7 +97,9 @@ def main(argv: list[str] | None = None) -> None:
 
         result = score_sheet(Path(args.score))
         print(json.dumps(result, indent=2))
-        report = Path(args.score).with_name("quality.md")
+        sheet = Path(args.score)
+        # review_sample.csv -> quality.md; any other sheet gets its own report, e.g. human_review_eval_quality.md
+        report = sheet.with_name("quality.md" if sheet.stem == "review_sample" else f"{sheet.stem}_quality.md")
         report.write_text(score_markdown(result), encoding="utf-8")
         print(f"Wrote {report}")
         return

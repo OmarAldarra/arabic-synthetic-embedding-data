@@ -89,5 +89,7 @@ export:
   eval_corpus: all           # all = every passage (BEIR style, harder) | eval = dev/test passages only
 
 review:
-  sample_size: 100
+  sample_size: 100           # null = every selected query
   stratify_by: query_type
+  splits: null               # e.g. [dev, test] for the evaluation queries; null = all splits
+  file: review_sample.csv

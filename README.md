@@ -65,6 +65,16 @@ Fill in `review_sample.csv` (1 or 0 in `answerable`, `natural`, `type_ok`), then
 `arsynth review --score outputs/wikipedia/review_sample.csv`. The published sample is in
 `sample/wikipedia_ar/` (see its README). Wikipedia text is CC BY-SA 4.0.
 
+To have a person review every evaluation query instead of a sample:
+
+```bash
+arsynth review --config configs/wikipedia.yaml --set review.splits=[dev,test] --set review.sample_size=null --set review.file=human_review_eval.csv
+```
+
+The scores of a sheet other than `review_sample.csv` go to `<sheet>_quality.md`. The sheet for
+the published sample is `sample/wikipedia_ar/human_review_eval.csv`, with a guide for the
+reviewer in `REVIEW_GUIDE_AR.md`.
+
 Result of the published run (240 articles, generator and judge `qwen3.6-35b-a3b`):
 
 | | |
