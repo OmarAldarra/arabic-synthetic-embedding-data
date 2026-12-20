@@ -11,6 +11,7 @@ Arabic Wikipedia articles (`scripts/download_wikipedia.py`, settings in `config_
 | `stats.md`, `stats.json` | counts, length distributions, query types, filter results |
 | `review_sample.csv`, `quality.md` | stratified sample of 99 kept queries with judgments, and its pass rates |
 | `human_review_eval.csv`, `REVIEW_GUIDE_AR.md` | all 249 dev and test queries, to be judged by a person, and the reviewer's guide (Arabic). Not filled in yet |
+| `human_review_eval_60.csv` | stratified sample of 60 dev and test queries (20 per type) for a quicker human review; the first 5 rows are already judged |
 | `SOURCES.tsv` | the source articles (title, URL) |
 
 **License.** The passages are Wikipedia text, licensed CC BY-SA 4.0; see `SOURCES.tsv` for the
