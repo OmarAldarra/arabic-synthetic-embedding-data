@@ -18,11 +18,12 @@ from arsynth.textnorm import lexical_overlap, normalize_for_matching
 log = logging.getLogger(__name__)
 
 # Words common in Gulf / Levantine / Egyptian dialects and rare in MSA. Used only to *flag*.
+# Not here: "اي" (it is MSA "أي" once hamza is removed) and "كذا" (MSA "كذا وكذا").
 DIALECT_MARKERS = {
     normalize_for_matching(word)
     for word in (  # noqa: SIM905 - a word list is easier to read and edit as text
         "ايش وش شلون ليش وين فين شنو شو ابغى ابي ابغي يبغى بغيت ودي عشان علشان مو مب "
-        "اللي هالحين الحين دحين كذا ايوه اي لسه لسا بدي بدك هيك منو مين ازاي"
+        "اللي هالحين الحين دحين ايوه لسه لسا بدي بدك هيك منو مين ازاي"
     ).split()
 }
 
@@ -97,7 +98,9 @@ async def judge(records, passages, prompt, system, gen_cfg, client, cache_path=N
 
     semaphore = asyncio.Semaphore(gen_cfg.get("max_concurrency", 8))
     limiter = RateLimiter(gen_cfg.get("requests_per_minute"))
+    extra = gen_cfg.get("prompt_values") or {}
     done = 0
+    system = render(system, **extra)
     out = open(cache_path, "a", encoding="utf-8") if cache_path is not None else None  # noqa: ASYNC230, SIM115
 
     async def one(i):
@@ -106,7 +109,7 @@ async def judge(records, passages, prompt, system, gen_cfg, client, cache_path=N
         async with semaphore:
             try:
                 answer, _ = await chat_json(
-                    client, gen_cfg, system, render(prompt, query=record["text"], passage=passages[i]), limiter
+                    client, gen_cfg, system, render(prompt, **extra, query=record["text"], passage=passages[i]), limiter
                 )
                 verdicts[i] = bool(answer.get("answerable"))
             except Exception as error:  # noqa: BLE001 - keep the query when the judge fails

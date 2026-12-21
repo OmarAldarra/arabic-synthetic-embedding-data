@@ -9,6 +9,7 @@ device: auto                 # auto | cpu | cuda | mps
 extraction:
   min_chars: 50              # skip files with less text (usually scanned PDFs)
   pdf_rtl_fix: auto          # auto | on | off: repair reversed Arabic in PDFs
+  title_from_file_name: true # false = no title (files named by number, e.g. web pages)
 
 cleaning:
   remove_diacritics: true    # تشكيل: كِتَاب -> كتاب
@@ -35,6 +36,7 @@ generation:
   temperature: 0.7           # null for models that do not accept it
   json_mode: true            # ask the API for a JSON object; false if the server refuses it
   extra_body: null           # server-specific options, e.g. {chat_template_kwargs: {enable_thinking: false}}
+  prompt_values: {}          # more {name} placeholders for the prompts, e.g. {dialect: النجدية}
   max_concurrency: 8         # parallel requests to the API
   requests_per_minute: 50    # stay under the server's rate limit (the gateway allows 60); null = no limit
   max_retries: 5             # on rate limits and server errors

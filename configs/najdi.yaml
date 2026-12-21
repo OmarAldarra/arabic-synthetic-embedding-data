@@ -1,0 +1,13 @@
+# Najdi dataset: human-written web pages checked by an LLM, queries in Najdi.
+extends: dialect.yaml
+
+input_dir: data/dialect/najdi        # filled by the dialect step
+output_dir: outputs/najdi
+
+dialect_filter:
+  keep: najdi
+
+generation:
+  prompt_values:
+    dialect: النجدية
+    dialect_words: وش، وشلون، ليه، ابي، الحين، هالـ، يبي، وين

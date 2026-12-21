@@ -53,6 +53,8 @@ def done_tasks(path: Path) -> set[tuple[str, str]]:
 async def generate(chunks: list[dict], cfg: dict, prompts: dict, client, out_path: Path) -> dict:
     """Generate queries for all chunks; append one record per query to out_path."""
     per_type = {t: n for t, n in cfg["queries_per_chunk"].items() if n > 0}
+    extra = cfg.get("prompt_values") or {}  # more {name} placeholders, e.g. {dialect}
+    system = render(prompts["system"], **extra)
     done = done_tasks(out_path)
     tasks = [(c, t) for c in chunks for t in per_type if (c["chunk_id"], t) not in done]
     log.info("%d requests to send (%d already done)", len(tasks), len(done))
@@ -67,10 +69,12 @@ async def generate(chunks: list[dict], cfg: dict, prompts: dict, client, out_pat
 
         async def one(chunk: dict, query_type: str) -> None:
             n = per_type[query_type]
-            user = render(prompts[query_type], n=n, title=chunk.get("title", ""), passage=chunk["text"])
+            user = render(
+                prompts[query_type], **extra, n=n, title=chunk.get("title", ""), passage=chunk["text"]
+            )
             async with semaphore:  # at most max_concurrency requests at the same time
                 try:
-                    answer, tokens = await chat_json(client, cfg, prompts["system"], user, limiter)
+                    answer, tokens = await chat_json(client, cfg, system, user, limiter)
                 except Exception as error:
                     # Wrong key (401), no access (403) or unknown model (404): every other
                     # request will fail the same way, so stop now instead of trying them all.

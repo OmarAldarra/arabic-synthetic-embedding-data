@@ -27,7 +27,7 @@ arsynth run --from generate                      # generate for all chunks, filt
 ```
 
 Each step can also run alone: `arsynth <step>` or `python -m arsynth.<step>`, with
-steps `extract`, `clean`, `chunk`, `generate`, `filter`, `negatives`, `export`, `stats`.
+steps `dialect` (optional, see below), `extract`, `clean`, `chunk`, `generate`, `filter`, `negatives`, `export`, `stats`.
 Generation is resumable: rerunning it only sends the requests that are missing.
 The LLM judge (`filtering.llm_judge.enabled`) keeps its verdicts in `judge_cache.jsonl`, so a
 stopped run does not ask again.
@@ -35,6 +35,7 @@ Delete `outputs/run1/queries_raw.jsonl` to generate again from scratch (e.g. aft
 
 | Step | Output in `output_dir` |
 |---|---|
+| dialect | the files that pass, copied to `input_dir`, with `dialect_labels.tsv` (off unless `dialect_filter.enabled`) |
 | extract | `documents.jsonl` |
 | clean | `documents_clean.jsonl` |
 | chunk | `chunks.jsonl` |
@@ -90,6 +91,42 @@ Full numbers: `sample/wikipedia_ar/stats.md`, `human_review_eval_60_quality.md` 
 and `quality.md` (model review). In the human review, answerable 91.7%, natural 91.7%,
 type_ok 98.3%. The main problems found: questions that depend on the passage ("this dessert",
 "last academic year"), and paraphrases that drift from what the passage says.
+
+## Dialect datasets (Najdi and Hijazi)
+
+The same pipeline, on text written by people in Najdi or Hijazi, with queries in the same dialect.
+
+**Source.** The `ars_Arab` subset of [FineWeb2](https://huggingface.co/datasets/HuggingFaceFW/fineweb-2)
+(ODC-By 1.0): Saudi web pages from Common Crawl 2013–2024, mostly forums. FineWeb2 has no
+Hijazi subset. Its language classifier puts Najdi, Hijazi, other Gulf dialects and much MSA
+under `ars_Arab`, so an LLM reads every page and keeps only the wanted dialect.
+
+```bash
+pip install -e ".[sample]"
+python scripts/download_dialect.py               # -> data/dialect/candidates/*.txt + SOURCES.tsv
+arsynth run --config configs/najdi.yaml --to chunk
+arsynth run --config configs/najdi.yaml --from generate
+arsynth run --config configs/hijazi.yaml         # same candidates; their labels are cached
+```
+
+1. `download_dialect.py` keeps pages of 400–5,000 characters that use at least two different
+   Saudi dialect words, drops forum furniture (dates, "رد:", user titles), and samples 1% of the
+   pages across the whole subset.
+2. The `dialect` step asks the LLM (`prompts/dialect/classify.txt`) for each page's dialect
+   (najdi, hijazi, other_gulf, other_dialect, msa, mixed, not_arabic), the share of dialect text,
+   and the kind of content. A page passes if it is the wanted dialect, at least 50% dialect, and
+   ordinary text (not poetry, ads, lists, broken or offensive). Labels are cached in
+   `data/dialect/dialect_labels_cache.jsonl`, so the Hijazi run does not pay again.
+3. The other steps run as before, with the prompts in `prompts/dialect/`: factual, keyword and
+   paraphrase queries written in the passage's dialect (`generation.prompt_values`).
+
+Pages are public forum posts: they can hold names and opinions of their authors. Keep the URL
+in `SOURCES.tsv` with every file. A person who speaks the dialect must review the evaluation
+queries, as for the Wikipedia sample.
+
+Sources checked and not used: the FSI *Urban Hijazi* course (public domain, but a textbook for English
+speakers, not running text), Socin and Snouck Hurgronje (public domain, but scans that need OCR and few
+pages), and SADA, MADAR, SUAR (licences that forbid commercial use or changes).
 
 ## Configuration
 

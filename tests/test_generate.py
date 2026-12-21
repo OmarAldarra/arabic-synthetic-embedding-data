@@ -115,3 +115,14 @@ def test_rate_limiter_spaces_requests():
 
     assert asyncio.run(three_requests()) >= 0.19
     asyncio.run(RateLimiter(None).wait())  # no limit: returns at once
+
+
+def test_prompt_values_fill_placeholders(tmp_path):
+    prompts = load_prompts(PROMPTS_DIR / "dialect", ["factual_question"])
+    cfg = {**CFG, "queries_per_chunk": {"factual_question": 1},
+           "prompt_values": {"dialect": "النجدية", "dialect_words": "وش، ليه"}}
+    client = FakeClient(lambda prompt: '{"queries": ["وش عاصمة السعودية؟"]}')
+    asyncio.run(generate(CHUNKS[:1], cfg, prompts, client, tmp_path / "q.jsonl"))
+    system, user = (m["content"] for m in client.calls[0]["messages"])
+    assert "النجدية" in system and "{dialect}" not in system
+    assert "النجدية" in user and "وش، ليه" in user and "{" + "dialect_words}" not in user

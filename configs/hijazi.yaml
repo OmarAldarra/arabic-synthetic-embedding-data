@@ -1,0 +1,13 @@
+# Hijazi dataset: human-written web pages checked by an LLM, queries in Hijazi.
+extends: dialect.yaml
+
+input_dir: data/dialect/hijazi       # filled by the dialect step
+output_dir: outputs/hijazi
+
+dialect_filter:
+  keep: hijazi
+
+generation:
+  prompt_values:
+    dialect: الحجازية
+    dialect_words: إيش، فين، دحين، أبغى، مرّة، حق، كدا، إنتَ

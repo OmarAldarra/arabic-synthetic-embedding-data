@@ -158,3 +158,8 @@ def test_llm_judge_caches_verdicts(tmp_path):
     records[1]["text"] = "ما طول سهل تهامة؟"  # changed query: asked again
     assert run_judge() == [True, True]
     assert len(calls) == 3
+
+
+def test_msa_ay_is_not_dialect():
+    # "أي" is MSA; it becomes "اي" after hamza normalisation.
+    assert not is_dialect("في أي عام تأسست الجامعة؟")

@@ -1,0 +1,33 @@
+# Shared settings of the Najdi and Hijazi datasets. Use najdi.yaml or hijazi.yaml, not this file.
+#   python scripts/download_dialect.py            # candidate web pages -> data/dialect/candidates
+#   arsynth run --config configs/najdi.yaml
+#   arsynth run --config configs/hijazi.yaml
+extends: default.yaml
+
+dialect_filter:
+  enabled: true
+  candidates_dir: data/dialect/candidates   # every downloaded page, all dialects
+  cache: data/dialect/dialect_labels_cache.jsonl  # shared: each page is sent to the LLM once
+  prompt_file: classify.txt
+  max_chars: 3000            # the LLM reads the start of each page
+  min_dialect_share: 50      # % of the page in dialect, not MSA
+  contents: [ok]             # skip poetry, ads, lists, broken and offensive pages
+
+extraction:
+  title_from_file_name: false  # web pages are named by number
+
+cleaning:
+  remove_repeated_lines: false # one page per file: no page headers to remove
+
+generation:
+  prompts_dir: prompts/dialect
+  queries_per_chunk:
+    factual_question: 1
+    keyword_query: 1
+    paraphrase: 1
+    dialect_question: 0      # every query is already in dialect
+
+filtering:
+  dialect_flag: false        # the word list is for MSA data; here every query is dialect
+  llm_judge:
+    enabled: true

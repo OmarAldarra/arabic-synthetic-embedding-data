@@ -118,7 +118,7 @@ def extract_file(path: Path, pdf_rtl_fix: str = "auto") -> str:
 
 
 def iter_documents(
-    input_dir: str | Path, min_chars: int = 50, pdf_rtl_fix: str = "auto"
+    input_dir: str | Path, min_chars: int = 50, pdf_rtl_fix: str = "auto", title_from_file_name: bool = True
 ) -> Iterator[dict]:
     """Yield one record per readable document in input_dir (searched recursively)."""
     input_dir = Path(input_dir)
@@ -143,7 +143,8 @@ def iter_documents(
         yield {
             "doc_id": make_doc_id(relative),
             "source": relative,
-            "title": path.stem.replace("_", " "),  # file names often use _ for spaces
+            # File names often use _ for spaces. Numbered files (web pages) have no real title.
+            "title": path.stem.replace("_", " ") if title_from_file_name else "",
             "text": text,
         }
 
@@ -157,6 +158,7 @@ def run(cfg: dict) -> None:
         cfg["input_dir"],
         min_chars=options.get("min_chars", 50),
         pdf_rtl_fix=options.get("pdf_rtl_fix", "auto"),
+        title_from_file_name=options.get("title_from_file_name", True),
     )
     out_path = Path(cfg["output_dir"]) / "documents.jsonl"
     count = write_jsonl(out_path, docs)

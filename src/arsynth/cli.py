@@ -22,6 +22,7 @@ from arsynth.config import load_config
 
 # Step name -> module that defines run(cfg). The order is the pipeline order.
 STEPS = {
+    "dialect": "arsynth.dialect",  # does nothing unless dialect_filter.enabled is true
     "extract": "arsynth.extract",
     "clean": "arsynth.clean",
     "chunk": "arsynth.chunk",
@@ -82,7 +83,7 @@ def main(argv: list[str] | None = None) -> None:
 
     run_parser = commands.add_parser("run", help="run the pipeline (all steps by default)")
     add_config_arguments(run_parser)
-    run_parser.add_argument("--from", dest="start", choices=STEPS, default="extract")
+    run_parser.add_argument("--from", dest="start", choices=STEPS, default=next(iter(STEPS)))
     run_parser.add_argument("--to", dest="end", choices=STEPS, default=list(STEPS)[-1])
     for name in STEPS:
         add_config_arguments(commands.add_parser(name, help=f"run only the {name} step"))
