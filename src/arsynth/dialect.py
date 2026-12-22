@@ -120,6 +120,14 @@ def run(cfg: dict) -> None:
     labels = asyncio.run(
         classify(docs, prompt, system, gen, make_client(gen), Path(dcfg["cache"]), dcfg.get("max_chars", 3000))
     )
+    missing = len(files) - len(labels)
+    if missing:
+        # Do not go on with part of the pages: the dataset would depend on which requests failed.
+        raise SystemExit(
+            f"{missing} of {len(files)} pages have no dialect label (server errors, see the warnings above).\n"
+            "Run the same command again: only those pages are sent. "
+            "If every request fails, check the server first."
+        )
 
     target = Path(cfg["input_dir"])
     if target.exists():

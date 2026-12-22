@@ -63,3 +63,28 @@ def test_clean_page_drops_forum_furniture():
 
     page = "|21-02-2011, 08:27 PM||\nإدارة الشلة\nرد: روايه سعوديه حلوه مره\nاغلب الاوقات احس بالضياع والشرود الذهني"
     assert clean_page(page) == "اغلب الاوقات احس بالضياع والشرود الذهني"
+
+
+def test_run_stops_when_pages_have_no_label(tmp_path, monkeypatch):
+    import pytest
+
+    from arsynth import dialect, llm
+
+    candidates = tmp_path / "candidates"
+    candidates.mkdir()
+    (candidates / "a.txt").write_text("وشلون الحال", encoding="utf-8")
+    (candidates / "b.txt").write_text("دحين رحت السوق", encoding="utf-8")
+
+    def failing(prompt):
+        raise RuntimeError("502")
+
+    monkeypatch.setattr(llm, "make_client", lambda cfg: FakeClient(failing))
+    cfg = {
+        "input_dir": str(tmp_path / "najdi"),
+        "generation": {**GEN, "prompts_dir": str(Path(__file__).parent.parent / "prompts" / "dialect")},
+        "dialect_filter": {"enabled": True, "candidates_dir": str(candidates),
+                           "cache": str(tmp_path / "cache.jsonl"), "keep": "najdi"},
+    }
+    with pytest.raises(SystemExit, match="2 of 2 pages have no dialect label"):
+        dialect.run(cfg)
+    assert not (tmp_path / "najdi").exists()
